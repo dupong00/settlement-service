@@ -1,0 +1,2 @@
+### 대사: 원본 결제와 정산 + 보정 합계 비교
+GET http://localhost:8082/reconcile?date=2026-10-01

@@ -1,0 +1,32 @@
+# 실험 1: 일 윈도우 경계 (UTC vs KST)
+# 묶음마다 10초 정도 기다렸다가 다음 묶음을 보낸다. 취소와 지연은 꺼서 경계 효과만 본다
+
+### A. 10/1 23:50~23:59 → 10/1 정산에 들어가야 함
+POST http://localhost:8080/payments/generate
+Content-Type: application/json
+
+{ "count": 300, "base": "2026-10-01T23:50:00+09:00", "spreadSec": 540, "cancelRatio": 0, "lateRatio": 0 }
+
+### B. 10/2 03:00~03:10 → 10/2 정산에 들어가야 함
+POST http://localhost:8080/payments/generate
+Content-Type: application/json
+
+{ "count": 300, "base": "2026-10-02T03:00:00+09:00", "spreadSec": 600, "cancelRatio": 0, "lateRatio": 0 }
+
+### C. 10/2 09:01 → UTC 경계(KST 09:00) 윈도우를 닫기 위한 결제
+POST http://localhost:8080/payments/generate
+Content-Type: application/json
+
+{ "count": 200, "base": "2026-10-02T09:01:00+09:00", "spreadSec": 60, "cancelRatio": 0, "lateRatio": 0 }
+
+### D. 10/3 00:01 → KST 경계 윈도우(10/2)를 닫기 위한 결제
+POST http://localhost:8080/payments/generate
+Content-Type: application/json
+
+{ "count": 200, "base": "2026-10-03T00:01:00+09:00", "spreadSec": 60, "cancelRatio": 0, "lateRatio": 0 }
+
+### 대사 10/1
+GET http://localhost:8082/reconcile?date=2026-10-01
+
+### 대사 10/2
+GET http://localhost:8082/reconcile?date=2026-10-02

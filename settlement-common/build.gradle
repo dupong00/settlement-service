@@ -1,0 +1,9 @@
+plugins {
+	id 'java-library'
+}
+
+// 서비스 사이에 오가는 이벤트와 토픽 이름. 스프링에 의존하지 않는다
+dependencies {
+	api 'org.apache.kafka:kafka-clients'
+	api 'tools.jackson.core:jackson-databind'
+}

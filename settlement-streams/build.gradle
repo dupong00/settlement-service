@@ -1,0 +1,12 @@
+plugins {
+	id 'org.springframework.boot'
+}
+
+// 집계만 한다. 웹과 DB 없이 Kafka에서 읽고 Kafka로 쓴다
+dependencies {
+	implementation project(':settlement-common')
+	implementation 'org.springframework.boot:spring-boot-starter-kafka'
+	implementation 'org.springframework.boot:spring-boot-starter-jackson'
+	implementation 'org.apache.kafka:kafka-streams'
+}
+tasks.named("jar") { enabled = false }

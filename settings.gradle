@@ -1,0 +1,3 @@
+rootProject.name = 'settlement-service'
+
+include 'settlement-common', 'payment-api', 'settlement-streams', 'settlement-api'
