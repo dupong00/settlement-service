@@ -1,0 +1,810 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.0)
+
+2026-10-07T17:11:04.289+09:00  INFO 28347 --- [settlement-api] [           main] c.e.s.api.SettlementApiApplication       : Starting SettlementApiApplication v0.0.1-SNAPSHOT using Java 25.0.4 with PID 28347 (/Users/user/Desktop/projects/settlement-service/settlement-api/build/libs/settlement-api-0.0.1-SNAPSHOT.jar started by user in /Users/user/Desktop/projects/settlement-service)
+2026-10-07T17:11:04.290+09:00  INFO 28347 --- [settlement-api] [           main] c.e.s.api.SettlementApiApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-10-07T17:11:04.591+09:00  INFO 28347 --- [settlement-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-10-07T17:11:04.615+09:00  INFO 28347 --- [settlement-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 20 ms. Found 3 JPA repository interfaces.
+2026-10-07T17:11:04.851+09:00  INFO 28347 --- [settlement-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8082 (http)
+2026-10-07T17:11:04.857+09:00  INFO 28347 --- [settlement-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-10-07T17:11:04.857+09:00  INFO 28347 --- [settlement-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.22]
+2026-10-07T17:11:04.866+09:00  INFO 28347 --- [settlement-api] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 553 ms
+2026-10-07T17:11:05.011+09:00  INFO 28347 --- [settlement-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-07T17:11:05.169+09:00  INFO 28347 --- [settlement-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@27f71195
+2026-10-07T17:11:05.170+09:00  INFO 28347 --- [settlement-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-07T17:11:05.187+09:00  INFO 28347 --- [settlement-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:23306/settlement (MySQL 8.4)
+2026-10-07T17:11:05.240+09:00  INFO 28347 --- [settlement-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.016s)
+2026-10-07T17:11:05.251+09:00  INFO 28347 --- [settlement-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `settlement`: 1
+2026-10-07T17:11:05.254+09:00  INFO 28347 --- [settlement-api] [           main] o.f.core.internal.command.DbMigrate      : Schema `settlement` is up to date. No migration necessary.
+2026-10-07T17:11:05.308+09:00  INFO 28347 --- [settlement-api] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-10-07T17:11:05.333+09:00  INFO 28347 --- [settlement-api] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.1.Final
+2026-10-07T17:11:05.496+09:00  INFO 28347 --- [settlement-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-10-07T17:11:05.528+09:00  INFO 28347 --- [settlement-api] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:23306/settlement]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: settlement/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-10-07T17:11:05.824+09:00  INFO 28347 --- [settlement-api] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-10-07T17:11:05.842+09:00  INFO 28347 --- [settlement-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-10-07T17:11:05.883+09:00  INFO 28347 --- [settlement-api] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-10-07T17:11:06.208+09:00  INFO 28347 --- [settlement-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8082 (http) with context path '/'
+2026-10-07T17:11:06.221+09:00  INFO 28347 --- [settlement-api] [           main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:19092, localhost:29092, localhost:39092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-settlement-ledger-1
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = settlement-ledger
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_committed
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-10-07T17:11:06.233+09:00  INFO 28347 --- [settlement-api] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-10-07T17:11:06.290+09:00  INFO 28347 --- [settlement-api] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-10-07T17:11:06.290+09:00  INFO 28347 --- [settlement-api] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-10-07T17:11:06.290+09:00  INFO 28347 --- [settlement-api] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1791360666289
+2026-10-07T17:11:06.291+09:00  INFO 28347 --- [settlement-api] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Subscribed to topic(s): settlement-closed
+2026-10-07T17:11:06.294+09:00  INFO 28347 --- [settlement-api] [           main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:19092, localhost:29092, localhost:39092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-settlement-adjustment-2
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = settlement-adjustment
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_committed
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-10-07T17:11:06.294+09:00  INFO 28347 --- [settlement-api] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-10-07T17:11:06.297+09:00  INFO 28347 --- [settlement-api] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-10-07T17:11:06.297+09:00  INFO 28347 --- [settlement-api] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-10-07T17:11:06.297+09:00  INFO 28347 --- [settlement-api] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1791360666297
+2026-10-07T17:11:06.298+09:00  INFO 28347 --- [settlement-api] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Subscribed to topic(s): late-events
+2026-10-07T17:11:06.301+09:00  INFO 28347 --- [settlement-api] [           main] c.e.s.api.SettlementApiApplication       : Started SettlementApiApplication in 2.218 seconds (process running for 2.449)
+2026-10-07T17:11:06.387+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cluster ID: 9pQ2xVt7RkGd3sWmLc5yAa
+2026-10-07T17:11:06.387+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cluster ID: 9pQ2xVt7RkGd3sWmLc5yAa
+2026-10-07T17:11:06.388+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:11:06.388+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:11:06.389+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] (Re-)joining group
+2026-10-07T17:11:06.389+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] (Re-)joining group
+2026-10-07T17:11:06.395+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Request joining group due to: need to re-join with the given member-id: consumer-settlement-ledger-1-2cb85c5b-e1e7-4aa7-9857-e79798fe3643
+2026-10-07T17:11:06.395+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Request joining group due to: need to re-join with the given member-id: consumer-settlement-adjustment-2-c966e3f9-c099-41f3-ac3f-c1c97fb014ea
+2026-10-07T17:11:06.395+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] (Re-)joining group
+2026-10-07T17:11:06.395+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] (Re-)joining group
+2026-10-07T17:11:06.965+09:00  INFO 28347 --- [settlement-api] [nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-10-07T17:11:06.965+09:00  INFO 28347 --- [settlement-api] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-10-07T17:11:06.965+09:00  INFO 28347 --- [settlement-api] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-10-07T17:11:09.404+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Successfully joined group with generation Generation{generationId=11, memberId='consumer-settlement-adjustment-2-c966e3f9-c099-41f3-ac3f-c1c97fb014ea', protocol='range'}
+2026-10-07T17:11:09.404+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Successfully joined group with generation Generation{generationId=11, memberId='consumer-settlement-ledger-1-2cb85c5b-e1e7-4aa7-9857-e79798fe3643', protocol='range'}
+2026-10-07T17:11:09.409+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Finished assignment for group at generation 11: {consumer-settlement-adjustment-2-c966e3f9-c099-41f3-ac3f-c1c97fb014ea=Assignment(partitions=[late-events-0, late-events-1, late-events-2, late-events-3, late-events-4, late-events-5])}
+2026-10-07T17:11:09.409+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Finished assignment for group at generation 11: {consumer-settlement-ledger-1-2cb85c5b-e1e7-4aa7-9857-e79798fe3643=Assignment(partitions=[settlement-closed-0, settlement-closed-1, settlement-closed-2, settlement-closed-3, settlement-closed-4, settlement-closed-5])}
+2026-10-07T17:11:09.422+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Successfully synced group in generation Generation{generationId=11, memberId='consumer-settlement-adjustment-2-c966e3f9-c099-41f3-ac3f-c1c97fb014ea', protocol='range'}
+2026-10-07T17:11:09.422+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Successfully synced group in generation Generation{generationId=11, memberId='consumer-settlement-ledger-1-2cb85c5b-e1e7-4aa7-9857-e79798fe3643', protocol='range'}
+2026-10-07T17:11:09.423+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Notifying assignor about the new Assignment(partitions=[late-events-0, late-events-1, late-events-2, late-events-3, late-events-4, late-events-5])
+2026-10-07T17:11:09.423+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Notifying assignor about the new Assignment(partitions=[settlement-closed-0, settlement-closed-1, settlement-closed-2, settlement-closed-3, settlement-closed-4, settlement-closed-5])
+2026-10-07T17:11:09.424+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Adding newly assigned partitions: [settlement-closed-0, settlement-closed-1, settlement-closed-2, settlement-closed-3, settlement-closed-4, settlement-closed-5]
+2026-10-07T17:11:09.424+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Adding newly assigned partitions: [late-events-0, late-events-1, late-events-2, late-events-3, late-events-4, late-events-5]
+2026-10-07T17:11:09.432+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Found no committed offset for partition late-events-5
+2026-10-07T17:11:09.432+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Found no committed offset for partition settlement-closed-2
+2026-10-07T17:11:09.432+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Found no committed offset for partition settlement-closed-3
+2026-10-07T17:11:09.432+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Found no committed offset for partition late-events-4
+2026-10-07T17:11:09.432+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Found no committed offset for partition settlement-closed-4
+2026-10-07T17:11:09.432+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Found no committed offset for partition late-events-3
+2026-10-07T17:11:09.432+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Found no committed offset for partition settlement-closed-5
+2026-10-07T17:11:09.432+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Found no committed offset for partition late-events-2
+2026-10-07T17:11:09.432+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Found no committed offset for partition settlement-closed-0
+2026-10-07T17:11:09.432+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Found no committed offset for partition late-events-1
+2026-10-07T17:11:09.432+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Found no committed offset for partition settlement-closed-1
+2026-10-07T17:11:09.432+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Found no committed offset for partition late-events-0
+2026-10-07T17:11:09.446+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting offset for partition late-events-3 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-07T17:11:09.446+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting offset for partition settlement-closed-2 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-07T17:11:09.447+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting offset for partition late-events-2 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-07T17:11:09.447+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting offset for partition settlement-closed-4 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-07T17:11:09.447+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting offset for partition settlement-closed-3 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-07T17:11:09.447+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting offset for partition settlement-closed-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-07T17:11:09.447+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting offset for partition late-events-5 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-07T17:11:09.447+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting offset for partition settlement-closed-5 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-07T17:11:09.447+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting offset for partition late-events-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-07T17:11:09.447+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting offset for partition late-events-4 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-07T17:11:09.448+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting offset for partition late-events-1 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-07T17:11:09.448+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting offset for partition settlement-closed-1 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-07T17:11:09.448+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : settlement-ledger: partitions assigned: [settlement-closed-0, settlement-closed-1, settlement-closed-2, settlement-closed-3, settlement-closed-4, settlement-closed-5]
+2026-10-07T17:11:09.448+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : settlement-adjustment: partitions assigned: [late-events-0, late-events-1, late-events-2, late-events-3, late-events-4, late-events-5]
+2026-10-07T17:28:55.732+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 1 due to request timeout.
+2026-10-07T17:28:55.883+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6245 due to node 1 being disconnected (elapsed time since creation: 109066ms, elapsed time since send: 109066ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:28:55.778+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 3 due to request timeout.
+2026-10-07T17:28:55.884+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 3 due to request timeout.
+2026-10-07T17:28:55.884+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6247 due to node 3 being disconnected (elapsed time since creation: 108646ms, elapsed time since send: 108646ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:28:55.884+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6071 due to node 3 being disconnected (elapsed time since creation: 108677ms, elapsed time since send: 108677ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:28:55.887+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:28:55.887+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:28:55.887+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Client requested disconnect from node 2147483646
+2026-10-07T17:28:55.886+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=1308652095, epoch=1932) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:28:55.884+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=1338814215, epoch=1909) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:28:55.896+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=1440980103, epoch=1921) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:28:55.897+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:28:55.897+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:28:55.897+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:28:55.897+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:28:55.897+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:28:55.897+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Client requested disconnect from node 2147483646
+2026-10-07T17:28:55.901+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:28:55.901+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:28:55.901+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:28:56.009+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:28:56.016+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:38:34.345+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 1 due to request timeout.
+2026-10-07T17:38:34.345+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6339 due to node 1 being disconnected (elapsed time since creation: 565729ms, elapsed time since send: 565729ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:38:34.345+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 3 due to request timeout.
+2026-10-07T17:38:34.345+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6338 due to node 3 being disconnected (elapsed time since creation: 565777ms, elapsed time since send: 565777ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:38:34.346+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=441468159, epoch=26) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:38:34.347+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=610052463, epoch=25) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:38:34.347+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:38:34.347+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:38:34.348+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Client requested disconnect from node 2147483646
+2026-10-07T17:38:34.350+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:38:34.351+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:38:34.351+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:38:34.438+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 3 due to request timeout.
+2026-10-07T17:38:34.438+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6158 due to node 3 being disconnected (elapsed time since creation: 565869ms, elapsed time since send: 565869ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:38:34.438+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:38:34.438+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=290412922, epoch=25) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:38:34.439+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:38:34.439+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Client requested disconnect from node 2147483646
+2026-10-07T17:38:34.440+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:38:34.440+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:38:34.440+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:38:34.447+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:38:34.561+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:38:38.723+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] c.e.s.api.service.SettlementService      : 이미 반영한 보정 이벤트 eventId=e83d8717-ad0c-4bb6-b70b-c8e4443c0297
+2026-10-07T17:38:38.727+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] c.e.s.api.service.SettlementService      : 이미 반영한 보정 이벤트 eventId=e83d8717-ad0c-4bb6-b70b-c8e4443c0297
+2026-10-07T17:38:38.828+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] c.e.s.api.service.SettlementService      : 이미 반영한 보정 이벤트 eventId=19ba7a82-1273-4176-a024-8b2198a72457
+2026-10-07T17:38:38.831+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] c.e.s.api.service.SettlementService      : 이미 반영한 보정 이벤트 eventId=19ba7a82-1273-4176-a024-8b2198a72457
+2026-10-07T17:39:29.000+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 2 due to request timeout.
+2026-10-07T17:39:29.001+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6393 due to node 2 being disconnected (elapsed time since creation: 47773ms, elapsed time since send: 47773ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:39:29.001+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 3 due to request timeout.
+2026-10-07T17:39:29.001+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6392 due to node 3 being disconnected (elapsed time since creation: 48031ms, elapsed time since send: 48031ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:39:29.001+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=1496550560, epoch=1971) to node 2:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:39:29.001+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=984272992, epoch=13) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:39:29.001+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:39:29.002+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:39:29.002+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Client requested disconnect from node 2147483646
+2026-10-07T17:39:29.005+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:39:29.005+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:39:29.005+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:39:29.112+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:39:29.187+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 2 due to request timeout.
+2026-10-07T17:39:29.188+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6209 due to node 2 being disconnected (elapsed time since creation: 48097ms, elapsed time since send: 48097ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:39:29.188+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 3 due to request timeout.
+2026-10-07T17:39:29.189+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6208 due to node 3 being disconnected (elapsed time since creation: 48097ms, elapsed time since send: 48097ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:39:29.189+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=1231844915, epoch=1948) to node 2:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:39:29.189+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=1221023883, epoch=13) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:39:29.190+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:39:29.190+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:39:29.190+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Client requested disconnect from node 2147483646
+2026-10-07T17:39:29.192+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:39:29.192+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:39:29.192+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:39:29.295+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:39:36.800+09:00  WARN 28347 --- [settlement-api] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=12m31s449ms).
+2026-10-07T17:56:31.320+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 1 due to request timeout.
+2026-10-07T17:56:31.444+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6530 due to node 1 being disconnected (elapsed time since creation: 1001665ms, elapsed time since send: 1001665ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:56:31.447+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 2 due to request timeout.
+2026-10-07T17:56:31.469+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6531 due to node 2 being disconnected (elapsed time since creation: 1001625ms, elapsed time since send: 1001625ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:56:31.470+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 3 due to request timeout.
+2026-10-07T17:56:31.472+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6532 due to node 3 being disconnected (elapsed time since creation: 1001625ms, elapsed time since send: 1001625ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:56:31.472+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=726024025, epoch=55) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:56:31.475+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=1022755231, epoch=40) to node 2:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:56:31.475+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:56:31.475+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:56:31.479+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Client requested disconnect from node 2147483646
+2026-10-07T17:56:31.480+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=1940465139, epoch=40) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:56:31.493+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:56:31.493+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:56:31.493+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:56:31.499+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 1 due to request timeout.
+2026-10-07T17:56:31.499+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6344 due to node 1 being disconnected (elapsed time since creation: 1001616ms, elapsed time since send: 1001616ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:56:31.499+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 2 due to request timeout.
+2026-10-07T17:56:31.499+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6343 due to node 2 being disconnected (elapsed time since creation: 1001620ms, elapsed time since send: 1001620ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:56:31.499+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 3 due to request timeout.
+2026-10-07T17:56:31.499+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6345 due to node 3 being disconnected (elapsed time since creation: 1001616ms, elapsed time since send: 1001616ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T17:56:31.500+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=1533063703, epoch=1989) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:56:31.500+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=65365100, epoch=40) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:56:31.500+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=1304890658, epoch=40) to node 2:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T17:56:31.500+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T17:56:31.500+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:56:31.500+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Client requested disconnect from node 2147483646
+2026-10-07T17:56:31.616+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T17:56:31.625+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:31:33.948+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 1 due to request timeout.
+2026-10-07T18:31:33.949+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6569 due to node 1 being disconnected (elapsed time since creation: 2097764ms, elapsed time since send: 2097764ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T18:31:33.949+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 3 due to request timeout.
+2026-10-07T18:31:33.949+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6571 due to node 3 being disconnected (elapsed time since creation: 2097764ms, elapsed time since send: 2097764ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T18:31:33.949+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=231007603, epoch=9) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T18:31:33.949+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=649775757, epoch=9) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T18:31:33.949+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T18:31:33.949+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:31:33.949+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Client requested disconnect from node 2147483646
+2026-10-07T18:31:33.952+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:31:33.952+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T18:31:33.952+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:31:33.953+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 2 due to request timeout.
+2026-10-07T18:31:33.953+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6383 due to node 2 being disconnected (elapsed time since creation: 2097760ms, elapsed time since send: 2097760ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T18:31:33.953+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 3 due to request timeout.
+2026-10-07T18:31:33.953+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6382 due to node 3 being disconnected (elapsed time since creation: 2097762ms, elapsed time since send: 2097762ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T18:31:33.954+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=2072226593, epoch=9) to node 2:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T18:31:33.954+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=934593403, epoch=9) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T18:31:33.954+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T18:31:33.954+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:31:33.954+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Client requested disconnect from node 2147483646
+2026-10-07T18:31:33.956+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:31:33.956+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T18:31:33.956+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:31:34.055+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:31:34.056+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=231007603, epoch=INITIAL) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T18:31:34.062+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:48:44.495+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 1 due to request timeout.
+2026-10-07T18:48:44.508+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6627 due to node 1 being disconnected (elapsed time since creation: 1023343ms, elapsed time since send: 1023343ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T18:48:44.514+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 3 due to request timeout.
+2026-10-07T18:48:44.515+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6625 due to node 3 being disconnected (elapsed time since creation: 1023408ms, elapsed time since send: 1023408ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T18:48:44.515+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=733643773, epoch=15) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T18:48:44.519+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=1490461673, epoch=14) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T18:48:44.519+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T18:48:44.519+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:48:44.519+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Client requested disconnect from node 2147483646
+2026-10-07T18:48:44.520+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:48:44.523+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T18:48:44.523+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:48:44.535+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 1 due to request timeout.
+2026-10-07T18:48:44.536+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6437 due to node 1 being disconnected (elapsed time since creation: 1023411ms, elapsed time since send: 1023411ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T18:48:44.537+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 3 due to request timeout.
+2026-10-07T18:48:44.537+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6436 due to node 3 being disconnected (elapsed time since creation: 1023411ms, elapsed time since send: 1023411ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T18:48:44.537+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=375382892, epoch=24) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T18:48:44.537+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=1704297184, epoch=14) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T18:48:44.537+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T18:48:44.540+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:48:44.540+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Client requested disconnect from node 2147483646
+2026-10-07T18:48:44.542+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:48:44.544+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T18:48:44.545+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:48:44.639+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:48:44.653+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T18:48:48.724+09:00  WARN 28347 --- [settlement-api] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h9m11s925ms).
+2026-10-07T18:48:49.097+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] c.e.s.api.service.SettlementService      : 이미 반영한 보정 이벤트 eventId=96719a2f-dc2a-4d3e-8688-84ffd87864c7
+2026-10-07T18:48:49.100+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] c.e.s.api.service.SettlementService      : 이미 반영한 보정 이벤트 eventId=96719a2f-dc2a-4d3e-8688-84ffd87864c7
+2026-10-07T19:03:51.208+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 1 due to request timeout.
+2026-10-07T19:03:51.346+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6673 due to node 1 being disconnected (elapsed time since creation: 901112ms, elapsed time since send: 901112ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:03:51.283+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 1 due to request timeout.
+2026-10-07T19:03:51.367+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6480 due to node 1 being disconnected (elapsed time since creation: 901107ms, elapsed time since send: 901107ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:03:51.361+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 3 due to request timeout.
+2026-10-07T19:03:51.368+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 2 due to request timeout.
+2026-10-07T19:03:51.369+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6674 due to node 3 being disconnected (elapsed time since creation: 901046ms, elapsed time since send: 901046ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:03:51.373+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6481 due to node 2 being disconnected (elapsed time since creation: 901107ms, elapsed time since send: 901107ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:03:51.373+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 3 due to request timeout.
+2026-10-07T19:03:51.373+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=1206883802, epoch=11) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:03:51.377+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6479 due to node 3 being disconnected (elapsed time since creation: 901112ms, elapsed time since send: 901112ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:03:51.380+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=99640586, epoch=11) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:03:51.381+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:03:51.381+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:03:51.382+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Client requested disconnect from node 2147483646
+2026-10-07T19:03:51.381+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=1352027352, epoch=11) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:03:51.387+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=39791680, epoch=26) to node 2:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:03:51.387+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:03:51.387+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:03:51.387+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=507441984, epoch=11) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:03:51.388+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:03:51.388+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:03:51.388+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:03:51.388+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Client requested disconnect from node 2147483646
+2026-10-07T19:03:51.391+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:03:51.391+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:03:51.391+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:03:51.479+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:03:51.479+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:07:25.985+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 1 due to request timeout.
+2026-10-07T19:07:25.985+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 1 due to request timeout.
+2026-10-07T19:07:26.148+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6822 due to node 1 being disconnected (elapsed time since creation: 192322ms, elapsed time since send: 192322ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:07:26.149+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 3 due to request timeout.
+2026-10-07T19:07:26.149+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 6823 due to node 3 being disconnected (elapsed time since creation: 192322ms, elapsed time since send: 192322ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:07:26.149+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=214443430, epoch=44) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:07:26.150+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=1341130947, epoch=44) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:07:26.149+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6630 due to node 1 being disconnected (elapsed time since creation: 192322ms, elapsed time since send: 192322ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:07:26.152+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 2 due to request timeout.
+2026-10-07T19:07:26.153+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6631 due to node 2 being disconnected (elapsed time since creation: 192322ms, elapsed time since send: 192322ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:07:26.153+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=2131284715, epoch=44) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:07:26.153+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=811792793, epoch=44) to node 2:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:07:26.152+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:07:26.154+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:07:26.154+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:07:26.154+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Client requested disconnect from node 2147483646
+2026-10-07T19:07:26.154+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:07:26.155+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Client requested disconnect from node 2147483646
+2026-10-07T19:07:26.156+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:07:26.156+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:07:26.156+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:07:26.157+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:07:26.157+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:07:26.157+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:07:26.259+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:07:26.269+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:07:31.179+09:00  WARN 28347 --- [settlement-api] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=18m42s455ms).
+2026-10-07T19:23:14.323+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 1 due to request timeout.
+2026-10-07T19:23:14.323+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 1 due to request timeout.
+2026-10-07T19:23:14.480+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6918 due to node 1 being disconnected (elapsed time since creation: 903896ms, elapsed time since send: 903896ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:23:14.487+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 7110 due to node 1 being disconnected (elapsed time since creation: 903896ms, elapsed time since send: 903896ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:23:14.487+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 2 due to request timeout.
+2026-10-07T19:23:14.487+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 6919 due to node 2 being disconnected (elapsed time since creation: 903894ms, elapsed time since send: 903894ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:23:14.488+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=785656828, epoch=88) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:23:14.487+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 2 due to request timeout.
+2026-10-07T19:23:14.490+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=1547153610, epoch=88) to node 2:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:23:14.490+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 7111 due to node 2 being disconnected (elapsed time since creation: 903894ms, elapsed time since send: 903894ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:23:14.490+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:23:14.490+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:23:14.490+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=343229599, epoch=88) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:23:14.490+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=1805182407, epoch=170) to node 2:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:23:14.490+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Client requested disconnect from node 2147483646
+2026-10-07T19:23:14.490+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:23:14.490+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:23:14.490+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Client requested disconnect from node 2147483646
+2026-10-07T19:23:14.503+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:23:14.503+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:23:14.504+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:23:14.504+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:23:14.504+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:23:14.504+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:23:14.590+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:23:14.625+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:23:34.499+09:00  WARN 28347 --- [settlement-api] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m33s315ms).
+2026-10-07T19:28:00.331+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 1 due to request timeout.
+2026-10-07T19:28:00.331+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 2 due to request timeout.
+2026-10-07T19:28:00.468+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 7409 due to node 1 being disconnected (elapsed time since creation: 240063ms, elapsed time since send: 240063ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:28:00.468+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 7215 due to node 2 being disconnected (elapsed time since creation: 240065ms, elapsed time since send: 240065ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:28:00.469+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 2 due to request timeout.
+2026-10-07T19:28:00.469+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 3 due to request timeout.
+2026-10-07T19:28:00.469+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 7408 due to node 2 being disconnected (elapsed time since creation: 240064ms, elapsed time since send: 240064ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:28:00.469+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 7217 due to node 3 being disconnected (elapsed time since creation: 240027ms, elapsed time since send: 240027ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:28:00.469+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=1893862475, epoch=91) to node 2:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:28:00.469+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=810561570, epoch=91) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:28:00.469+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=1071740896, epoch=225) to node 3:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:28:00.469+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=1740242058, epoch=91) to node 2:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:28:00.469+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:28:00.469+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:28:00.470+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Client requested disconnect from node 2147483646
+2026-10-07T19:28:00.470+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:28:00.470+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:28:00.470+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Client requested disconnect from node 2147483646
+2026-10-07T19:28:00.473+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:28:00.473+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:28:00.473+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:28:00.473+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:28:00.473+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:28:00.473+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:28:00.573+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:28:00.574+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:28:04.068+09:00  WARN 28347 --- [settlement-api] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4m29s569ms).
+2026-10-07T19:44:25.419+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 1 due to request timeout.
+2026-10-07T19:44:25.460+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 7671 due to node 1 being disconnected (elapsed time since creation: 914136ms, elapsed time since send: 914136ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:44:25.460+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Disconnecting from node 2 due to request timeout.
+2026-10-07T19:44:25.460+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cancelled in-flight FETCH request with correlation id 7673 due to node 2 being disconnected (elapsed time since creation: 914136ms, elapsed time since send: 914136ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:44:25.460+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=1095407826, epoch=233) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:44:25.460+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Error sending fetch request (sessionId=487906280, epoch=141) to node 2:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:44:25.419+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 1 due to request timeout.
+2026-10-07T19:44:25.465+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 7864 due to node 1 being disconnected (elapsed time since creation: 914136ms, elapsed time since send: 914136ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:44:25.465+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:44:25.465+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:44:25.466+09:00  INFO 28347 --- [settlement-api] [ttlement-ledger] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Client requested disconnect from node 2147483646
+2026-10-07T19:44:25.466+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Disconnecting from node 2 due to request timeout.
+2026-10-07T19:44:25.466+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cancelled in-flight FETCH request with correlation id 7865 due to node 2 being disconnected (elapsed time since creation: 914136ms, elapsed time since send: 914136ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-07T19:44:25.466+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=1532434442, epoch=141) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:44:25.466+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Error sending fetch request (sessionId=228812492, epoch=141) to node 2:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-10-07T19:44:25.467+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:44:25.467+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:44:25.467+09:00  INFO 28347 --- [settlement-api] [ment-adjustment] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Client requested disconnect from node 2147483646
+2026-10-07T19:44:25.469+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:44:25.469+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:44:25.469+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:44:25.469+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:44:25.469+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-10-07T19:44:25.469+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Requesting disconnect from last known coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:44:25.564+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:44:25.580+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-07T19:44:47.727+09:00  WARN 28347 --- [settlement-api] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m43s643ms).
+2026-10-07T20:08:48.792+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Revoke previously assigned partitions [settlement-closed-0, settlement-closed-1, settlement-closed-2, settlement-closed-3, settlement-closed-4, settlement-closed-5]
+2026-10-07T20:08:48.792+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Revoke previously assigned partitions [late-events-0, late-events-1, late-events-2, late-events-3, late-events-4, late-events-5]
+2026-10-07T20:08:48.793+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : settlement-ledger: partitions revoked: [settlement-closed-0, settlement-closed-1, settlement-closed-2, settlement-closed-3, settlement-closed-4, settlement-closed-5]
+2026-10-07T20:08:48.793+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : settlement-adjustment: partitions revoked: [late-events-0, late-events-1, late-events-2, late-events-3, late-events-4, late-events-5]
+2026-10-07T20:08:48.795+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Member consumer-settlement-ledger-1-2cb85c5b-e1e7-4aa7-9857-e79798fe3643 sending LeaveGroup request to coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) due to the consumer unsubscribed from all topics
+2026-10-07T20:08:48.795+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Member consumer-settlement-adjustment-2-c966e3f9-c099-41f3-ac3f-c1c97fb014ea sending LeaveGroup request to coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) due to the consumer unsubscribed from all topics
+2026-10-07T20:08:48.796+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-10-07T20:08:48.796+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-10-07T20:08:48.796+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Request joining group due to: consumer pro-actively leaving the group
+2026-10-07T20:08:48.796+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Request joining group due to: consumer pro-actively leaving the group
+2026-10-07T20:08:48.796+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Unsubscribed all topics or patterns and assigned partitions
+2026-10-07T20:08:48.796+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Unsubscribed all topics or patterns and assigned partitions
+2026-10-07T20:08:48.799+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-10-07T20:08:48.799+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-10-07T20:08:48.799+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Request joining group due to: consumer pro-actively leaving the group
+2026-10-07T20:08:48.799+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Request joining group due to: consumer pro-actively leaving the group
+2026-10-07T20:08:48.859+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-10-07T20:08:48.859+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-10-07T20:08:48.859+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-10-07T20:08:48.859+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-10-07T20:08:48.859+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-10-07T20:08:48.859+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-10-07T20:08:48.859+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-10-07T20:08:48.859+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-10-07T20:08:48.863+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for consumer-settlement-ledger-1 unregistered
+2026-10-07T20:08:48.864+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for consumer-settlement-adjustment-2 unregistered
+2026-10-07T20:08:48.864+09:00  INFO 28347 --- [settlement-api] [ntainer#1-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : settlement-adjustment: Consumer stopped
+2026-10-07T20:08:48.864+09:00  INFO 28347 --- [settlement-api] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : settlement-ledger: Consumer stopped
+2026-10-07T20:08:48.865+09:00  INFO 28347 --- [settlement-api] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-10-07T20:08:48.868+09:00  INFO 28347 --- [settlement-api] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-10-07T20:08:48.870+09:00  INFO 28347 --- [settlement-api] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-10-07T20:08:48.872+09:00  INFO 28347 --- [settlement-api] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-10-07T20:08:48.873+09:00  INFO 28347 --- [settlement-api] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

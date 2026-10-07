@@ -1,0 +1,16 @@
+[20:09:11] generate grace=1m
+{"events":60431,"late":599}
+[20:43:29] done
+{"date":"2026-10-01","merchants":20,"diffSum":0,"mismatches":[]}
+# payment_ledger 전체 건수
+60431
+# 10/1 정산 (가맹점 수, 금액, 첫 closed_at, 마지막 closed_at)
+20	1070963300	2026-10-07 11:20:12.646941	2026-10-07 11:20:12.760213
+# 보정 (original_date, 건수, 금액)
+2026-10-01	127	5438600
+late-events(10/1 윈도우) 127건, 전체 127건
+10/1 마감 발행 20건
+확정 지연(stream time이 자정을 지난 뒤 마감 발행까지, 벽시계) 최소 65s / 중앙 65s / 최대 65s
+suppression-buffer-size-max 최댓값 1168 bytes
+dropped-records-total 0
+reconcile 10/1 merchants=20 diffSum=0 mismatches=0

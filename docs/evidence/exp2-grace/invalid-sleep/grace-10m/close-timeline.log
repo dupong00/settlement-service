@@ -1,0 +1,26 @@
+2026-10-07T21:28:30.565+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.LateEventClassifier        : stream time이 윈도우 끝을 지남 windowEnd=2026-10-01T15:00:00Z streamTime=2026-10-01T15:00:00.004Z task=1_3
+2026-10-07T21:28:30.627+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.LateEventClassifier        : stream time이 윈도우 끝을 지남 windowEnd=2026-10-01T15:00:00Z streamTime=2026-10-01T15:00:00.006Z task=1_4
+2026-10-07T21:28:30.628+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.LateEventClassifier        : stream time이 윈도우 끝을 지남 windowEnd=2026-10-01T15:00:00Z streamTime=2026-10-01T15:00:00.147Z task=1_0
+2026-10-07T21:28:30.740+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.LateEventClassifier        : stream time이 윈도우 끝을 지남 windowEnd=2026-10-01T15:00:00Z streamTime=2026-10-01T15:00:00.192Z task=1_2
+2026-10-07T21:28:30.815+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.LateEventClassifier        : stream time이 윈도우 끝을 지남 windowEnd=2026-10-01T15:00:00Z streamTime=2026-10-01T15:00:00.268Z task=1_1
+2026-10-07T21:28:30.816+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.LateEventClassifier        : stream time이 윈도우 끝을 지남 windowEnd=2026-10-01T15:00:00Z streamTime=2026-10-01T15:00:00.214Z task=1_5
+2026-10-07T21:38:33.807+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-0 windowEnd=2026-10-01T15:00:00Z amount=54771800
+2026-10-07T21:38:33.814+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-15 windowEnd=2026-10-01T15:00:00Z amount=54297200
+2026-10-07T21:38:33.814+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-6 windowEnd=2026-10-01T15:00:00Z amount=53907600
+2026-10-07T21:38:33.814+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-8 windowEnd=2026-10-01T15:00:00Z amount=55955800
+2026-10-07T21:38:33.821+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-11 windowEnd=2026-10-01T15:00:00Z amount=52808400
+2026-10-07T21:38:33.821+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-13 windowEnd=2026-10-01T15:00:00Z amount=56616000
+2026-10-07T21:38:33.821+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-3 windowEnd=2026-10-01T15:00:00Z amount=53509100
+2026-10-07T21:38:33.822+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-4 windowEnd=2026-10-01T15:00:00Z amount=50662100
+2026-10-07T21:38:33.822+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-7 windowEnd=2026-10-01T15:00:00Z amount=52617000
+2026-10-07T21:38:33.822+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-9 windowEnd=2026-10-01T15:00:00Z amount=56180400
+2026-10-07T21:38:33.826+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-10 windowEnd=2026-10-01T15:00:00Z amount=56718400
+2026-10-07T21:38:33.827+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-14 windowEnd=2026-10-01T15:00:00Z amount=55061800
+2026-10-07T21:38:33.827+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-17 windowEnd=2026-10-01T15:00:00Z amount=52918400
+2026-10-07T21:38:33.830+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-12 windowEnd=2026-10-01T15:00:00Z amount=53090200
+2026-10-07T21:38:33.830+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-18 windowEnd=2026-10-01T15:00:00Z amount=52314100
+2026-10-07T21:38:33.831+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-5 windowEnd=2026-10-01T15:00:00Z amount=52417200
+2026-10-07T21:38:33.835+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-19 windowEnd=2026-10-01T15:00:00Z amount=50826500
+2026-10-07T21:38:33.835+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-2 windowEnd=2026-10-01T15:00:00Z amount=55120100
+2026-10-07T21:38:33.840+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-1 windowEnd=2026-10-01T15:00:00Z amount=53800900
+2026-10-07T21:38:33.840+09:00  INFO 53490 --- [settlement-streams] [-StreamThread-1] c.e.s.streams.SettlementTopology         : 정산 마감 발행 merchantId=m-16 windowEnd=2026-10-01T15:00:00Z amount=54284400
