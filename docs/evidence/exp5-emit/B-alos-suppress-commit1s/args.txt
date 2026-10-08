@@ -1,0 +1,1 @@
+--spring.kafka.streams.properties.commit.interval.ms=1000

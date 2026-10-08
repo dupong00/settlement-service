@@ -1,0 +1,1119 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.0)
+
+2026-10-08T03:11:03.524+09:00  INFO 86792 --- [settlement-streams] [           main] c.e.s.s.SettlementStreamsApplication     : Starting SettlementStreamsApplication v0.0.1-SNAPSHOT using Java 25.0.4 with PID 86792 (/Users/user/Desktop/projects/settlement-service/settlement-streams/build/libs/settlement-streams-0.0.1-SNAPSHOT.jar started by user in /Users/user/Desktop/projects/settlement-service)
+2026-10-08T03:11:03.526+09:00  INFO 86792 --- [settlement-streams] [           main] c.e.s.s.SettlementStreamsApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-10-08T03:11:03.757+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.config.AbstractConfig   : StreamsConfig values: 
+	acceptable.recovery.lag = 10000
+	allow.os.group.write.access = false
+	application.id = settlement-streams
+	application.server = 
+	bootstrap.servers = [localhost:19092, localhost:29092, localhost:39092]
+	buffered.records.per.partition = 1000
+	built.in.metrics.version = latest
+	cache.max.bytes.buffering = 10485760
+	client.id = 
+	commit.interval.ms = 100
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.client.supplier = class org.apache.kafka.streams.processor.internals.DefaultKafkaClientSupplier
+	default.deserialization.exception.handler = class org.apache.kafka.streams.errors.LogAndFailExceptionHandler
+	default.dsl.store = rocksDB
+	default.key.serde = null
+	default.list.key.serde.inner = null
+	default.list.key.serde.type = null
+	default.list.value.serde.inner = null
+	default.list.value.serde.type = null
+	default.production.exception.handler = class org.apache.kafka.streams.errors.DefaultProductionExceptionHandler
+	default.timestamp.extractor = class org.apache.kafka.streams.processor.FailOnInvalidTimestamp
+	default.value.serde = null
+	deserialization.exception.handler = class org.apache.kafka.streams.errors.LogAndFailExceptionHandler
+	dsl.store.suppliers.class = class org.apache.kafka.streams.state.BuiltInDslStoreSuppliers$RocksDBDslStoreSuppliers
+	enable.metrics.push = true
+	ensure.explicit.internal.resource.naming = false
+	errors.dead.letter.queue.topic.name = null
+	group.protocol = classic
+	log.summary.interval.ms = 120000
+	max.task.idle.ms = 0
+	max.warmup.replicas = 2
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = DEBUG
+	metrics.sample.window.ms = 30000
+	num.standby.replicas = 0
+	num.stream.threads = 1
+	poll.ms = 100
+	probing.rebalance.interval.ms = 600000
+	processing.exception.handler = class org.apache.kafka.streams.errors.LogAndFailProcessingExceptionHandler
+	processing.guarantee = exactly_once_v2
+	processor.wrapper.class = class org.apache.kafka.streams.processor.internals.NoOpProcessorWrapper
+	production.exception.handler = class org.apache.kafka.streams.errors.DefaultProductionExceptionHandler
+	rack.aware.assignment.non_overlap_cost = null
+	rack.aware.assignment.strategy = none
+	rack.aware.assignment.tags = []
+	rack.aware.assignment.traffic_cost = null
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	repartition.purge.interval.ms = 30000
+	replication.factor = 3
+	request.timeout.ms = 40000
+	retry.backoff.ms = 100
+	rocksdb.config.setter = null
+	security.protocol = PLAINTEXT
+	send.buffer.bytes = 131072
+	state.cleanup.delay.ms = 600000
+	state.dir = /var/folders/4k/jnl1m8y51wd94wbzt0w_mb800000gn/T//settlement-streams/0
+	statestore.cache.max.bytes = 10485760
+	task.assignor.class = null
+	task.timeout.ms = 300000
+	topology.optimization = none
+	upgrade.from = null
+	window.size.ms = null
+	windowed.inner.class.serde = null
+	windowstore.changelog.additional.retention.ms = 86400000
+
+2026-10-08T03:11:03.796+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.k.s.kstream.internals.KTableImpl     : Using grace period of [PT0S] as the suppress duration for node [settlement-final].
+2026-10-08T03:11:03.838+09:00  WARN 86792 --- [settlement-streams] [           main] o.a.k.s.p.i.InternalTopologyBuilder      : Explicit naming for internal resources is currently disabled. If you want to enforce user-defined names for all internal resources, set ensure.explicit.internal.resource.naming to true. Note: Changing internal resource names may require a full streams application reset for an already deployed application. Consult the documentation on naming operators for more details. Following changelog topic(s) has not been named: KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog
+Following state store(s) has not been named: KSTREAM-AGGREGATE-STATE-STORE-0000000011
+
+2026-10-08T03:11:03.842+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.config.AbstractConfig   : StreamsConfig values: 
+	acceptable.recovery.lag = 10000
+	allow.os.group.write.access = false
+	application.id = settlement-streams
+	application.server = 
+	bootstrap.servers = [localhost:19092, localhost:29092, localhost:39092]
+	buffered.records.per.partition = 1000
+	built.in.metrics.version = latest
+	cache.max.bytes.buffering = 10485760
+	client.id = 
+	commit.interval.ms = 100
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.client.supplier = class org.apache.kafka.streams.processor.internals.DefaultKafkaClientSupplier
+	default.deserialization.exception.handler = class org.apache.kafka.streams.errors.LogAndFailExceptionHandler
+	default.dsl.store = rocksDB
+	default.key.serde = null
+	default.list.key.serde.inner = null
+	default.list.key.serde.type = null
+	default.list.value.serde.inner = null
+	default.list.value.serde.type = null
+	default.production.exception.handler = class org.apache.kafka.streams.errors.DefaultProductionExceptionHandler
+	default.timestamp.extractor = class org.apache.kafka.streams.processor.FailOnInvalidTimestamp
+	default.value.serde = null
+	deserialization.exception.handler = class org.apache.kafka.streams.errors.LogAndFailExceptionHandler
+	dsl.store.suppliers.class = class org.apache.kafka.streams.state.BuiltInDslStoreSuppliers$RocksDBDslStoreSuppliers
+	enable.metrics.push = true
+	ensure.explicit.internal.resource.naming = false
+	errors.dead.letter.queue.topic.name = null
+	group.protocol = classic
+	log.summary.interval.ms = 120000
+	max.task.idle.ms = 0
+	max.warmup.replicas = 2
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = DEBUG
+	metrics.sample.window.ms = 30000
+	num.standby.replicas = 0
+	num.stream.threads = 1
+	poll.ms = 100
+	probing.rebalance.interval.ms = 600000
+	processing.exception.handler = class org.apache.kafka.streams.errors.LogAndFailProcessingExceptionHandler
+	processing.guarantee = exactly_once_v2
+	processor.wrapper.class = class org.apache.kafka.streams.processor.internals.NoOpProcessorWrapper
+	production.exception.handler = class org.apache.kafka.streams.errors.DefaultProductionExceptionHandler
+	rack.aware.assignment.non_overlap_cost = null
+	rack.aware.assignment.strategy = none
+	rack.aware.assignment.tags = []
+	rack.aware.assignment.traffic_cost = null
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	repartition.purge.interval.ms = 30000
+	replication.factor = 3
+	request.timeout.ms = 40000
+	retry.backoff.ms = 100
+	rocksdb.config.setter = null
+	security.protocol = PLAINTEXT
+	send.buffer.bytes = 131072
+	state.cleanup.delay.ms = 600000
+	state.dir = /var/folders/4k/jnl1m8y51wd94wbzt0w_mb800000gn/T//settlement-streams/0
+	statestore.cache.max.bytes = 10485760
+	task.assignor.class = null
+	task.timeout.ms = 300000
+	topology.optimization = none
+	upgrade.from = null
+	window.size.ms = null
+	windowed.inner.class.serde = null
+	windowstore.changelog.additional.retention.ms = 86400000
+
+2026-10-08T03:11:03.858+09:00  WARN 86792 --- [settlement-streams] [           main] o.a.k.s.p.internals.StateDirectory       : Using an OS temp directory in the state.dir property can cause failures with writing the checkpoint file due to the fact that this directory can be cleared by the OS. Resolved state.dir: [/var/folders/4k/jnl1m8y51wd94wbzt0w_mb800000gn/T//settlement-streams/0]
+2026-10-08T03:11:03.899+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.k.s.p.internals.StateDirectory       : No process id found on disk, got fresh process id 904464e3-a087-4393-a1ae-b79f09b6ca3c
+2026-10-08T03:11:03.911+09:00  INFO 86792 --- [settlement-streams] [           main] org.apache.kafka.streams.KafkaStreams    : stream-client [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c] Kafka Streams version: 4.2.1
+2026-10-08T03:11:03.911+09:00  INFO 86792 --- [settlement-streams] [           main] org.apache.kafka.streams.KafkaStreams    : stream-client [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c] Kafka Streams commit ID: 92f61c44867f39dc
+2026-10-08T03:11:03.918+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.config.AbstractConfig   : AdminClientConfig values: 
+	bootstrap.controllers = []
+	bootstrap.servers = [localhost:19092, localhost:29092, localhost:39092]
+	client.dns.lookup = use_all_dns_ips
+	client.id = settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-admin
+	config.providers = []
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = DEBUG
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+2026-10-08T03:11:03.937+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-10-08T03:11:03.975+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.config.AbstractConfig   : These configurations '[topic.min.insync.replicas]' were supplied but are not used yet.
+2026-10-08T03:11:03.975+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-10-08T03:11:03.975+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-10-08T03:11:03.975+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1791396663975
+2026-10-08T03:11:03.980+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.k.s.p.internals.StreamThread         : Creating restore consumer client for thread settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1
+2026-10-08T03:11:03.981+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = false
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = none
+	bootstrap.servers = [localhost:19092, localhost:29092, localhost:39092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = null
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = true
+	isolation.level = read_committed
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 1000
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = DEBUG
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+2026-10-08T03:11:03.984+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-10-08T03:11:03.997+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.config.AbstractConfig   : These configurations '[topic.min.insync.replicas]' were supplied but are not used yet.
+2026-10-08T03:11:03.997+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-10-08T03:11:03.998+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-10-08T03:11:03.998+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1791396663997
+2026-10-08T03:11:04.003+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [localhost:19092, localhost:29092, localhost:39092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-producer
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 2147483647
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.ByteArraySerializer
+	linger.ms = 100
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = DEBUG
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 10000
+	transaction.two.phase.commit.enable = false
+	transactional.id = settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-1
+	value.serializer = class org.apache.kafka.common.serialization.ByteArraySerializer
+
+2026-10-08T03:11:04.007+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-10-08T03:11:04.013+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-producer, transactionalId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-1] Instantiated a transactional producer.
+2026-10-08T03:11:04.018+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.config.AbstractConfig   : These configurations '[topic.min.insync.replicas]' were supplied but are not used yet.
+2026-10-08T03:11:04.018+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-10-08T03:11:04.018+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-10-08T03:11:04.018+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1791396664018
+2026-10-08T03:11:04.021+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.k.s.p.internals.StreamThread         : Creating consumer client for thread settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1
+2026-10-08T03:11:04.022+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = false
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:19092, localhost:29092, localhost:39092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = settlement-streams
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = true
+	isolation.level = read_committed
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 1000
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = DEBUG
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [org.apache.kafka.streams.processor.internals.StreamsPartitionAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+2026-10-08T03:11:04.022+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-10-08T03:11:04.033+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.config.AbstractConfig   : These configurations '[replication.factor, probing.rebalance.interval.ms, max.warmup.replicas, acceptable.recovery.lag, topic.min.insync.replicas, task.assignor.class, rack.aware.assignment.non_overlap_cost, application.server, rack.aware.assignment.strategy, rack.aware.assignment.traffic_cost, windowstore.changelog.additional.retention.ms, num.standby.replicas, upgrade.from, rack.aware.assignment.tags, application.id]' were supplied but are not used yet.
+2026-10-08T03:11:04.033+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-10-08T03:11:04.033+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-10-08T03:11:04.033+09:00  INFO 86792 --- [settlement-streams] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1791396664033
+2026-10-08T03:11:04.036+09:00  INFO 86792 --- [settlement-streams] [           main] org.apache.kafka.streams.KafkaStreams    : stream-client [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c] State transition from CREATED to REBALANCING
+2026-10-08T03:11:04.036+09:00  INFO 86792 --- [settlement-streams] [           main] org.apache.kafka.streams.KafkaStreams    : stream-client [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c] Started 1 stream threads
+2026-10-08T03:11:04.036+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.StreamThread         : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] Starting
+2026-10-08T03:11:04.036+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.StreamThread         : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] State transition from CREATED to STARTING
+2026-10-08T03:11:04.037+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] State updater thread started
+2026-10-08T03:11:04.037+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Subscribed to topic(s): payment-events, settlement-streams-by-merchant-repartition
+2026-10-08T03:11:04.040+09:00  INFO 86792 --- [settlement-streams] [           main] c.e.s.s.SettlementStreamsApplication     : Started SettlementStreamsApplication in 0.678 seconds (process running for 0.856)
+2026-10-08T03:11:04.044+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=REBALANCING process-total=0 dropped-records-total=0 {}
+2026-10-08T03:11:04.100+09:00  WARN 86792 --- [settlement-streams] [-StreamThread-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] The metadata response from the cluster reported a recoverable issue with correlation id 2 : {settlement-streams-by-merchant-repartition=UNKNOWN_TOPIC_OR_PARTITION}
+2026-10-08T03:11:04.100+09:00  INFO 86792 --- [settlement-streams] [read-1-producer] org.apache.kafka.clients.Metadata        : [Producer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-producer, transactionalId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-1] Cluster ID: 9pQ2xVt7RkGd3sWmLc5yAa
+2026-10-08T03:11:04.100+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Cluster ID: 9pQ2xVt7RkGd3sWmLc5yAa
+2026-10-08T03:11:04.101+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Discovered group coordinator localhost:29092 (id: 2147483645 rack: null isFenced: false)
+2026-10-08T03:11:04.102+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] (Re-)joining group
+2026-10-08T03:11:04.109+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Request joining group due to: need to re-join with the given member-id: settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer-3c26f9f0-49f0-4d99-855b-9c49c28c92d5
+2026-10-08T03:11:04.109+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] (Re-)joining group
+2026-10-08T03:11:04.142+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.StreamThread         : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] Processed 0 total records, ran 0 punctuators, polled 1 times and committed 0 total tasks since the last update 1791396664143ms ago
+2026-10-08T03:11:04.199+09:00  WARN 86792 --- [settlement-streams] [-StreamThread-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] The metadata response from the cluster reported a recoverable issue with correlation id 9 : {settlement-streams-by-merchant-repartition=UNKNOWN_TOPIC_OR_PARTITION}
+2026-10-08T03:11:04.295+09:00  WARN 86792 --- [settlement-streams] [-StreamThread-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] The metadata response from the cluster reported a recoverable issue with correlation id 10 : {settlement-streams-by-merchant-repartition=UNKNOWN_TOPIC_OR_PARTITION}
+2026-10-08T03:11:04.479+09:00  WARN 86792 --- [settlement-streams] [-StreamThread-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] The metadata response from the cluster reported a recoverable issue with correlation id 11 : {settlement-streams-by-merchant-repartition=UNKNOWN_TOPIC_OR_PARTITION}
+2026-10-08T03:11:04.864+09:00  WARN 86792 --- [settlement-streams] [-StreamThread-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] The metadata response from the cluster reported a recoverable issue with correlation id 12 : {settlement-streams-by-merchant-repartition=UNKNOWN_TOPIC_OR_PARTITION}
+2026-10-08T03:11:05.578+09:00  WARN 86792 --- [settlement-streams] [-StreamThread-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] The metadata response from the cluster reported a recoverable issue with correlation id 13 : {settlement-streams-by-merchant-repartition=UNKNOWN_TOPIC_OR_PARTITION}
+2026-10-08T03:11:06.582+09:00  WARN 86792 --- [settlement-streams] [-StreamThread-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] The metadata response from the cluster reported a recoverable issue with correlation id 14 : {settlement-streams-by-merchant-repartition=UNKNOWN_TOPIC_OR_PARTITION}
+2026-10-08T03:11:07.116+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Successfully joined group with generation Generation{generationId=9, memberId='settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer-3c26f9f0-49f0-4d99-855b-9c49c28c92d5', protocol='stream'}
+2026-10-08T03:11:07.588+09:00  WARN 86792 --- [settlement-streams] [-StreamThread-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] The metadata response from the cluster reported a recoverable issue with correlation id 15 : {settlement-streams-by-merchant-repartition=UNKNOWN_TOPIC_OR_PARTITION}
+2026-10-08T03:11:07.698+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.StreamsPartitionAssignor     : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] 1 client nodes and 1 consumers participating in this rebalance: 
+904464e3-a087-4393-a1ae-b79f09b6ca3c: [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer-3c26f9f0-49f0-4d99-855b-9c49c28c92d5].
+2026-10-08T03:11:07.698+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.StreamsPartitionAssignor     : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] Assigning stateful tasks: [1_0, 1_5, 1_4, 1_3, 1_2, 1_1]
+and stateless tasks: [0_5, 0_4, 0_3, 0_2, 0_1, 0_0]
+2026-10-08T03:11:07.698+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.a.AssignorConfiguration      : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] No custom task assignors found, defaulting to internal task assignment with internal.task.assignor.class
+2026-10-08T03:11:07.702+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] a.k.s.p.i.a.HighAvailabilityTaskAssignor : Decided on assignment: {904464e3-a087-4393-a1ae-b79f09b6ca3c=[activeTasks: ([0_0, 0_1, 0_2, 0_3, 0_4, 0_5, 1_0, 1_1, 1_2, 1_3, 1_4, 1_5]) standbyTasks: ([]) prevActiveTasks: ([]) prevStandbyTasks: ([]) changelogOffsetTotalsByTask: ([]) taskLagTotals: ([1_0=0, 1_1=0, 1_2=0, 1_3=0, 1_4=0, 1_5=0]) clientTags: ([]) capacity: 1 assigned: 12]} with no followup probing rebalance.
+2026-10-08T03:11:07.702+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.StreamsPartitionAssignor     : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] Assigned 12 total tasks including 6 stateful tasks to 1 client nodes.
+2026-10-08T03:11:07.702+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.StreamsPartitionAssignor     : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] Assignment of tasks to nodes: 904464e3-a087-4393-a1ae-b79f09b6ca3c=[activeTasks: ([0_0, 0_1, 0_2, 0_3, 0_4, 0_5, 1_0, 1_1, 1_2, 1_3, 1_4, 1_5]) standbyTasks: ([])]
+2026-10-08T03:11:07.704+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.StreamsPartitionAssignor     : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] Client 904464e3-a087-4393-a1ae-b79f09b6ca3c per-consumer assignment:
+	prev owned active {}
+	prev owned standby {settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer-3c26f9f0-49f0-4d99-855b-9c49c28c92d5=[]}
+	assigned active {settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer-3c26f9f0-49f0-4d99-855b-9c49c28c92d5=[1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 1_2, 0_1, 1_1, 0_0]}
+	revoking active {}
+	assigned standby {}
+
+2026-10-08T03:11:07.704+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.StreamsPartitionAssignor     : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] Finished stable assignment of tasks, no followup rebalances required.
+2026-10-08T03:11:07.705+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Finished assignment for group at generation 9: {settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer-3c26f9f0-49f0-4d99-855b-9c49c28c92d5=Assignment(partitions=[payment-events-0, payment-events-1, payment-events-2, payment-events-3, payment-events-4, payment-events-5, settlement-streams-by-merchant-repartition-0, settlement-streams-by-merchant-repartition-1, settlement-streams-by-merchant-repartition-2, settlement-streams-by-merchant-repartition-3, settlement-streams-by-merchant-repartition-4, settlement-streams-by-merchant-repartition-5], userDataSize=184)}
+2026-10-08T03:11:07.713+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Successfully synced group in generation Generation{generationId=9, memberId='settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer-3c26f9f0-49f0-4d99-855b-9c49c28c92d5', protocol='stream'}
+2026-10-08T03:11:07.714+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Updating assignment with
+	Assigned partitions:                       [payment-events-0, payment-events-1, payment-events-2, payment-events-3, payment-events-4, payment-events-5, settlement-streams-by-merchant-repartition-0, settlement-streams-by-merchant-repartition-1, settlement-streams-by-merchant-repartition-2, settlement-streams-by-merchant-repartition-3, settlement-streams-by-merchant-repartition-4, settlement-streams-by-merchant-repartition-5]
+	Current owned partitions:                  []
+	Added partitions (assigned - owned):       [payment-events-0, payment-events-1, payment-events-2, payment-events-3, payment-events-4, payment-events-5, settlement-streams-by-merchant-repartition-0, settlement-streams-by-merchant-repartition-1, settlement-streams-by-merchant-repartition-2, settlement-streams-by-merchant-repartition-3, settlement-streams-by-merchant-repartition-4, settlement-streams-by-merchant-repartition-5]
+	Revoked partitions (owned - assigned):     []
+
+2026-10-08T03:11:07.714+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Notifying assignor about the new Assignment(partitions=[payment-events-0, payment-events-1, payment-events-2, payment-events-3, payment-events-4, payment-events-5, settlement-streams-by-merchant-repartition-0, settlement-streams-by-merchant-repartition-1, settlement-streams-by-merchant-repartition-2, settlement-streams-by-merchant-repartition-3, settlement-streams-by-merchant-repartition-4, settlement-streams-by-merchant-repartition-5], userDataSize=184)
+2026-10-08T03:11:07.714+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.StreamsPartitionAssignor     : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] No followup rebalance was requested, resetting the rebalance schedule.
+2026-10-08T03:11:07.715+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.TaskManager  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] Handle new assignment with:
+	New active tasks: [1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 1_2, 0_1, 1_1, 0_0]
+	New standby tasks: []
+	Existing active tasks: []
+	Existing standby tasks: []
+2026-10-08T03:11:07.734+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Adding newly assigned partitions: [payment-events-0, payment-events-1, payment-events-2, payment-events-3, payment-events-4, payment-events-5, settlement-streams-by-merchant-repartition-0, settlement-streams-by-merchant-repartition-1, settlement-streams-by-merchant-repartition-2, settlement-streams-by-merchant-repartition-3, settlement-streams-by-merchant-repartition-4, settlement-streams-by-merchant-repartition-5]
+2026-10-08T03:11:07.734+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.StreamThread         : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] State transition from STARTING to PARTITIONS_ASSIGNED
+2026-10-08T03:11:07.737+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition settlement-streams-by-merchant-repartition-4
+2026-10-08T03:11:07.737+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition settlement-streams-by-merchant-repartition-5
+2026-10-08T03:11:07.737+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition settlement-streams-by-merchant-repartition-2
+2026-10-08T03:11:07.737+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition settlement-streams-by-merchant-repartition-3
+2026-10-08T03:11:07.737+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition settlement-streams-by-merchant-repartition-0
+2026-10-08T03:11:07.737+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition settlement-streams-by-merchant-repartition-1
+2026-10-08T03:11:07.737+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition payment-events-3
+2026-10-08T03:11:07.737+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition payment-events-2
+2026-10-08T03:11:07.737+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition payment-events-5
+2026-10-08T03:11:07.737+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition payment-events-4
+2026-10-08T03:11:07.737+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition payment-events-1
+2026-10-08T03:11:07.737+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition payment-events-0
+2026-10-08T03:11:07.740+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Request joining group due to: cached metadata has changed from (version9: {settlement-streams-by-merchant-repartition=[], payment-events=[NO_RACKS, NO_RACKS, NO_RACKS, NO_RACKS, NO_RACKS, NO_RACKS]}) at the beginning of the rebalance to (version10: {settlement-streams-by-merchant-repartition=[NO_RACKS, NO_RACKS, NO_RACKS, NO_RACKS, NO_RACKS, NO_RACKS], payment-events=[NO_RACKS, NO_RACKS, NO_RACKS, NO_RACKS, NO_RACKS, NO_RACKS]})
+2026-10-08T03:11:07.740+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] (Re-)joining group
+2026-10-08T03:11:07.742+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Resetting offset for partition payment-events-3 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:07.742+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Resetting offset for partition payment-events-2 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:07.743+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Successfully joined group with generation Generation{generationId=10, memberId='settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer-3c26f9f0-49f0-4d99-855b-9c49c28c92d5', protocol='stream'}
+2026-10-08T03:11:07.750+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.StreamsPartitionAssignor     : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] 1 client nodes and 1 consumers participating in this rebalance: 
+904464e3-a087-4393-a1ae-b79f09b6ca3c: [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer-3c26f9f0-49f0-4d99-855b-9c49c28c92d5].
+2026-10-08T03:11:07.750+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.StreamsPartitionAssignor     : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] Assigning stateful tasks: [1_0, 1_5, 1_4, 1_3, 1_2, 1_1]
+and stateless tasks: [0_5, 0_4, 0_3, 0_2, 0_1, 0_0]
+2026-10-08T03:11:07.750+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.a.AssignorConfiguration      : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] No custom task assignors found, defaulting to internal task assignment with internal.task.assignor.class
+2026-10-08T03:11:07.750+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] a.k.s.p.i.a.HighAvailabilityTaskAssignor : Decided on assignment: {904464e3-a087-4393-a1ae-b79f09b6ca3c=[activeTasks: ([0_0, 0_1, 0_2, 0_3, 0_4, 0_5, 1_0, 1_1, 1_2, 1_3, 1_4, 1_5]) standbyTasks: ([]) prevActiveTasks: ([0_0, 0_1, 0_2, 0_3, 0_4, 0_5, 1_0, 1_1, 1_2, 1_3, 1_4, 1_5]) prevStandbyTasks: ([]) changelogOffsetTotalsByTask: ([]) taskLagTotals: ([1_0=0, 1_1=0, 1_2=0, 1_3=0, 1_4=0, 1_5=0]) clientTags: ([]) capacity: 1 assigned: 12]} with no followup probing rebalance.
+2026-10-08T03:11:07.750+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.StreamsPartitionAssignor     : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] Assigned 12 total tasks including 6 stateful tasks to 1 client nodes.
+2026-10-08T03:11:07.750+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.StreamsPartitionAssignor     : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] Assignment of tasks to nodes: 904464e3-a087-4393-a1ae-b79f09b6ca3c=[activeTasks: ([0_0, 0_1, 0_2, 0_3, 0_4, 0_5, 1_0, 1_1, 1_2, 1_3, 1_4, 1_5]) standbyTasks: ([])]
+2026-10-08T03:11:07.750+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.StreamsPartitionAssignor     : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] Client 904464e3-a087-4393-a1ae-b79f09b6ca3c per-consumer assignment:
+	prev owned active {settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer-3c26f9f0-49f0-4d99-855b-9c49c28c92d5=[1_0, 0_5, 0_4, 1_5, 0_3, 1_4, 0_2, 1_3, 0_1, 1_2, 0_0, 1_1]}
+	prev owned standby {settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer-3c26f9f0-49f0-4d99-855b-9c49c28c92d5=[]}
+	assigned active {settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer-3c26f9f0-49f0-4d99-855b-9c49c28c92d5=[1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 1_2, 0_1, 1_1, 0_0]}
+	revoking active {}
+	assigned standby {}
+
+2026-10-08T03:11:07.750+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.StreamsPartitionAssignor     : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] Finished stable assignment of tasks, no followup rebalances required.
+2026-10-08T03:11:07.750+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Finished assignment for group at generation 10: {settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer-3c26f9f0-49f0-4d99-855b-9c49c28c92d5=Assignment(partitions=[payment-events-0, payment-events-1, payment-events-2, payment-events-3, payment-events-4, payment-events-5, settlement-streams-by-merchant-repartition-0, settlement-streams-by-merchant-repartition-1, settlement-streams-by-merchant-repartition-2, settlement-streams-by-merchant-repartition-3, settlement-streams-by-merchant-repartition-4, settlement-streams-by-merchant-repartition-5], userDataSize=184)}
+2026-10-08T03:11:07.751+09:00  INFO 86792 --- [settlement-streams] [tlement-streams] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Resetting offset for partition payment-events-4 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:07.751+09:00  INFO 86792 --- [settlement-streams] [tlement-streams] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Resetting offset for partition payment-events-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:07.751+09:00  INFO 86792 --- [settlement-streams] [tlement-streams] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Resetting offset for partition payment-events-5 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:07.751+09:00  INFO 86792 --- [settlement-streams] [tlement-streams] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Resetting offset for partition payment-events-1 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:07.759+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Successfully synced group in generation Generation{generationId=10, memberId='settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer-3c26f9f0-49f0-4d99-855b-9c49c28c92d5', protocol='stream'}
+2026-10-08T03:11:07.759+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Updating assignment with
+	Assigned partitions:                       [payment-events-0, payment-events-1, payment-events-2, payment-events-3, payment-events-4, payment-events-5, settlement-streams-by-merchant-repartition-0, settlement-streams-by-merchant-repartition-1, settlement-streams-by-merchant-repartition-2, settlement-streams-by-merchant-repartition-3, settlement-streams-by-merchant-repartition-4, settlement-streams-by-merchant-repartition-5]
+	Current owned partitions:                  [payment-events-0, payment-events-1, payment-events-2, payment-events-3, payment-events-4, payment-events-5, settlement-streams-by-merchant-repartition-0, settlement-streams-by-merchant-repartition-1, settlement-streams-by-merchant-repartition-2, settlement-streams-by-merchant-repartition-3, settlement-streams-by-merchant-repartition-4, settlement-streams-by-merchant-repartition-5]
+	Added partitions (assigned - owned):       []
+	Revoked partitions (owned - assigned):     []
+
+2026-10-08T03:11:07.759+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Notifying assignor about the new Assignment(partitions=[payment-events-0, payment-events-1, payment-events-2, payment-events-3, payment-events-4, payment-events-5, settlement-streams-by-merchant-repartition-0, settlement-streams-by-merchant-repartition-1, settlement-streams-by-merchant-repartition-2, settlement-streams-by-merchant-repartition-3, settlement-streams-by-merchant-repartition-4, settlement-streams-by-merchant-repartition-5], userDataSize=184)
+2026-10-08T03:11:07.759+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.StreamsPartitionAssignor     : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer] No followup rebalance was requested, resetting the rebalance schedule.
+2026-10-08T03:11:07.759+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.TaskManager  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] Handle new assignment with:
+	New active tasks: [1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 1_2, 0_1, 1_1, 0_0]
+	New standby tasks: []
+	Existing active tasks: []
+	Existing standby tasks: []
+2026-10-08T03:11:07.760+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_4] Suspended from CREATED
+2026-10-08T03:11:07.761+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [0_4] Closing record collector clean
+2026-10-08T03:11:07.761+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_4] Closed clean
+2026-10-08T03:11:07.761+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_5] Suspended from CREATED
+2026-10-08T03:11:07.761+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [0_5] Closing record collector clean
+2026-10-08T03:11:07.761+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_5] Closed clean
+2026-10-08T03:11:07.762+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_2] Suspended from CREATED
+2026-10-08T03:11:07.762+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_2] Closing record collector clean
+2026-10-08T03:11:07.762+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_2] Closed clean
+2026-10-08T03:11:07.762+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_3] Suspended from CREATED
+2026-10-08T03:11:07.763+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_3] Closing record collector clean
+2026-10-08T03:11:07.763+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_3] Closed clean
+2026-10-08T03:11:07.763+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_5] Suspended from CREATED
+2026-10-08T03:11:07.763+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_5] Closing record collector clean
+2026-10-08T03:11:07.763+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_5] Closed clean
+2026-10-08T03:11:07.763+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_0] Suspended from CREATED
+2026-10-08T03:11:07.764+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [0_0] Closing record collector clean
+2026-10-08T03:11:07.764+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_0] Closed clean
+2026-10-08T03:11:07.764+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_1] Suspended from CREATED
+2026-10-08T03:11:07.764+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_1] Closing record collector clean
+2026-10-08T03:11:07.764+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_1] Closed clean
+2026-10-08T03:11:07.764+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_0] Suspended from CREATED
+2026-10-08T03:11:07.765+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_0] Closing record collector clean
+2026-10-08T03:11:07.765+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_0] Closed clean
+2026-10-08T03:11:07.765+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_1] Suspended from CREATED
+2026-10-08T03:11:07.765+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [0_1] Closing record collector clean
+2026-10-08T03:11:07.765+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_1] Closed clean
+2026-10-08T03:11:07.765+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_3] Suspended from CREATED
+2026-10-08T03:11:07.766+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [0_3] Closing record collector clean
+2026-10-08T03:11:07.766+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_3] Closed clean
+2026-10-08T03:11:07.766+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_4] Suspended from CREATED
+2026-10-08T03:11:07.766+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_4] Closing record collector clean
+2026-10-08T03:11:07.766+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_4] Closed clean
+2026-10-08T03:11:07.766+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_2] Suspended from CREATED
+2026-10-08T03:11:07.766+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [0_2] Closing record collector clean
+2026-10-08T03:11:07.766+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_2] Closed clean
+2026-10-08T03:11:07.772+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Adding newly assigned partitions: []
+2026-10-08T03:11:07.772+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.StreamThread         : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] State transition from PARTITIONS_ASSIGNED to PARTITIONS_ASSIGNED
+2026-10-08T03:11:07.773+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Resetting offset for partition settlement-streams-by-merchant-repartition-4 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:07.773+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Resetting offset for partition settlement-streams-by-merchant-repartition-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:07.773+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Resetting offset for partition settlement-streams-by-merchant-repartition-5 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:07.773+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Resetting offset for partition settlement-streams-by-merchant-repartition-1 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:07.774+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Resetting offset for partition settlement-streams-by-merchant-repartition-2 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:07.774+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Resetting offset for partition settlement-streams-by-merchant-repartition-3 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:07.809+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-producer, transactionalId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-1] Invoking InitProducerId for the first time in order to acquire a producer ID
+2026-10-08T03:11:07.811+09:00  INFO 86792 --- [settlement-streams] [read-1-producer] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-producer, transactionalId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-1] Discovered transaction coordinator localhost:39092 (id: 3 rack: null isFenced: false)
+2026-10-08T03:11:07.931+09:00  INFO 86792 --- [settlement-streams] [read-1-producer] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-producer, transactionalId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-1] ProducerId set to 1011 with epoch 0
+2026-10-08T03:11:07.932+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_2] Initialized
+2026-10-08T03:11:07.933+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateless active task 0_2 was added to the restored tasks of the state updater
+2026-10-08T03:11:07.944+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.ProcessorStateManager        : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_1] State store KSTREAM-AGGREGATE-STATE-STORE-0000000011 did not find checkpoint offset, hence would default to the starting offset at changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-1
+2026-10-08T03:11:07.944+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.ProcessorStateManager        : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_1] Initializing to the starting offset for changelog settlement-streams-settlement-final-store-changelog-1 of in-memory state store settlement-final-store
+2026-10-08T03:11:07.945+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_1] Initialized
+2026-10-08T03:11:07.945+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_0] Initialized
+2026-10-08T03:11:07.945+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_4] Initialized
+2026-10-08T03:11:07.945+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateful active task 1_1 was added to the state updater
+2026-10-08T03:11:07.945+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateless active task 0_0 was added to the restored tasks of the state updater
+2026-10-08T03:11:07.947+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] End offset for changelog settlement-streams-settlement-final-store-changelog-1 initialized as 0.
+2026-10-08T03:11:07.947+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] End offset for changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-1 initialized as 0.
+2026-10-08T03:11:07.948+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.ProcessorStateManager        : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_5] State store KSTREAM-AGGREGATE-STATE-STORE-0000000011 did not find checkpoint offset, hence would default to the starting offset at changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-5
+2026-10-08T03:11:07.948+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.ProcessorStateManager        : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_5] Initializing to the starting offset for changelog settlement-streams-settlement-final-store-changelog-5 of in-memory state store settlement-final-store
+2026-10-08T03:11:07.948+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_5] Initialized
+2026-10-08T03:11:07.948+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Assigned to partition(s): settlement-streams-settlement-final-store-changelog-1, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-1
+2026-10-08T03:11:07.948+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition settlement-streams-settlement-final-store-changelog-1
+2026-10-08T03:11:07.948+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-1
+2026-10-08T03:11:07.950+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.ProcessorStateManager        : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_0] State store KSTREAM-AGGREGATE-STATE-STORE-0000000011 did not find checkpoint offset, hence would default to the starting offset at changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-0
+2026-10-08T03:11:07.950+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.ProcessorStateManager        : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_0] Initializing to the starting offset for changelog settlement-streams-settlement-final-store-changelog-0 of in-memory state store settlement-final-store
+2026-10-08T03:11:07.950+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_0] Initialized
+2026-10-08T03:11:07.952+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Cluster ID: 9pQ2xVt7RkGd3sWmLc5yAa
+2026-10-08T03:11:07.952+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.ProcessorStateManager        : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_3] State store KSTREAM-AGGREGATE-STATE-STORE-0000000011 did not find checkpoint offset, hence would default to the starting offset at changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-3
+2026-10-08T03:11:07.952+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.ProcessorStateManager        : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_3] Initializing to the starting offset for changelog settlement-streams-settlement-final-store-changelog-3 of in-memory state store settlement-final-store
+2026-10-08T03:11:07.952+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_3] Initialized
+2026-10-08T03:11:07.954+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.ProcessorStateManager        : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_2] State store KSTREAM-AGGREGATE-STATE-STORE-0000000011 did not find checkpoint offset, hence would default to the starting offset at changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-2
+2026-10-08T03:11:07.954+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.ProcessorStateManager        : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_2] Initializing to the starting offset for changelog settlement-streams-settlement-final-store-changelog-2 of in-memory state store settlement-final-store
+2026-10-08T03:11:07.954+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_2] Initialized
+2026-10-08T03:11:07.954+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Resetting offset for partition settlement-streams-settlement-final-store-changelog-1 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:07.955+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Resetting offset for partition settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-1 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:07.956+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.ProcessorStateManager        : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_4] State store KSTREAM-AGGREGATE-STATE-STORE-0000000011 did not find checkpoint offset, hence would default to the starting offset at changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-4
+2026-10-08T03:11:07.956+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.i.ProcessorStateManager        : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_4] Initializing to the starting offset for changelog settlement-streams-settlement-final-store-changelog-4 of in-memory state store settlement-final-store
+2026-10-08T03:11:07.956+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_4] Initialized
+2026-10-08T03:11:07.956+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_1] Initialized
+2026-10-08T03:11:07.956+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_5] Initialized
+2026-10-08T03:11:07.956+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_3] Initialized
+2026-10-08T03:11:07.957+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition payment-events-2
+2026-10-08T03:11:07.958+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_2] Restored and ready to run
+2026-10-08T03:11:07.959+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition payment-events-0
+2026-10-08T03:11:07.959+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_0] Restored and ready to run
+2026-10-08T03:11:08.007+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Requesting the log end offset for payment-events-0 in order to compute lag
+2026-10-08T03:11:08.057+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Finished restoring changelog settlement-streams-settlement-final-store-changelog-1 to store settlement-final-store with a total number of 0 records
+2026-10-08T03:11:08.057+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Finished restoring changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-1 to store KSTREAM-AGGREGATE-STATE-STORE-0000000011 with a total number of 0 records
+2026-10-08T03:11:08.062+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Unsubscribed all topics or patterns and assigned partitions
+2026-10-08T03:11:08.062+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateful active task 1_1 completed restoration
+2026-10-08T03:11:08.063+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateless active task 0_4 was added to the restored tasks of the state updater
+2026-10-08T03:11:08.063+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateful active task 1_5 was added to the state updater
+2026-10-08T03:11:08.063+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateful active task 1_0 was added to the state updater
+2026-10-08T03:11:08.063+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateful active task 1_3 was added to the state updater
+2026-10-08T03:11:08.063+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateful active task 1_2 was added to the state updater
+2026-10-08T03:11:08.063+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateful active task 1_4 was added to the state updater
+2026-10-08T03:11:08.063+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateless active task 0_1 was added to the restored tasks of the state updater
+2026-10-08T03:11:08.063+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateless active task 0_5 was added to the restored tasks of the state updater
+2026-10-08T03:11:08.063+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateless active task 0_3 was added to the restored tasks of the state updater
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] End offset for changelog settlement-streams-settlement-final-store-changelog-0 initialized as 0.
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] End offset for changelog settlement-streams-settlement-final-store-changelog-2 initialized as 0.
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] End offset for changelog settlement-streams-settlement-final-store-changelog-4 initialized as 0.
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] End offset for changelog settlement-streams-settlement-final-store-changelog-3 initialized as 0.
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] End offset for changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-0 initialized as 0.
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] End offset for changelog settlement-streams-settlement-final-store-changelog-5 initialized as 0.
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] End offset for changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-2 initialized as 0.
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] End offset for changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-4 initialized as 0.
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] End offset for changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-3 initialized as 0.
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] End offset for changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-5 initialized as 0.
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Assigned to partition(s): settlement-streams-settlement-final-store-changelog-0, settlement-streams-settlement-final-store-changelog-2, settlement-streams-settlement-final-store-changelog-4, settlement-streams-settlement-final-store-changelog-3, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-0, settlement-streams-settlement-final-store-changelog-5, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-2, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-4, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-3, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-5
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition settlement-streams-settlement-final-store-changelog-0
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition settlement-streams-settlement-final-store-changelog-2
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition settlement-streams-settlement-final-store-changelog-4
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition settlement-streams-settlement-final-store-changelog-3
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-0
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition settlement-streams-settlement-final-store-changelog-5
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-2
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-4
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-3
+2026-10-08T03:11:08.064+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Seeking to AutoOffsetResetStrategy{type=earliest} offset of partition settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-5
+2026-10-08T03:11:08.067+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Resetting offset for partition settlement-streams-settlement-final-store-changelog-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:08.067+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Resetting offset for partition settlement-streams-settlement-final-store-changelog-4 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:08.067+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Resetting offset for partition settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-2 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:08.067+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Resetting offset for partition settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-5 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:08.068+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=REBALANCING process-total=300 dropped-records-total=0 {}
+2026-10-08T03:11:08.095+09:00  INFO 86792 --- [settlement-streams] [read-1-producer] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-producer, transactionalId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-1] Discovered group coordinator localhost:29092 (id: 2 rack: null isFenced: false)
+2026-10-08T03:11:08.200+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition settlement-streams-by-merchant-repartition-1
+2026-10-08T03:11:08.203+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_1] Restored and ready to run
+2026-10-08T03:11:08.204+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition payment-events-4
+2026-10-08T03:11:08.204+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_4] Restored and ready to run
+2026-10-08T03:11:08.205+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition payment-events-1
+2026-10-08T03:11:08.205+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_1] Restored and ready to run
+2026-10-08T03:11:08.205+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition payment-events-5
+2026-10-08T03:11:08.206+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_5] Restored and ready to run
+2026-10-08T03:11:08.206+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition payment-events-3
+2026-10-08T03:11:08.207+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_3] Restored and ready to run
+2026-10-08T03:11:08.267+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Requesting the log end offset for payment-events-1 in order to compute lag
+2026-10-08T03:11:08.268+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Requesting the log end offset for payment-events-3 in order to compute lag
+2026-10-08T03:11:08.268+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Requesting the log end offset for payment-events-4 in order to compute lag
+2026-10-08T03:11:08.268+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Requesting the log end offset for payment-events-5 in order to compute lag
+2026-10-08T03:11:08.268+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Requesting the log end offset for settlement-streams-by-merchant-repartition-1 in order to compute lag
+2026-10-08T03:11:08.276+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=REBALANCING process-total=1123 dropped-records-total=0 {}
+2026-10-08T03:11:08.313+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.314+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-3 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.314+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-4 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.314+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-5 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.314+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.337+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.337+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-3 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.337+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-4 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.337+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-5 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.337+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.356+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.356+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-3 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.356+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-4 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.356+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-5 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.356+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.372+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.372+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-3 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.372+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-4 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.372+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-5 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.372+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.379+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=REBALANCING process-total=5507 dropped-records-total=0 {}
+2026-10-08T03:11:08.387+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.387+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-3 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.387+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-4 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.387+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for payment-events-5 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.387+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.412+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.432+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.449+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.460+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Resetting offset for partition settlement-streams-settlement-final-store-changelog-3 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:08.460+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Resetting offset for partition settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:08.460+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Resetting offset for partition settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-4 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:08.460+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Resetting offset for partition settlement-streams-settlement-final-store-changelog-2 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:08.460+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Resetting offset for partition settlement-streams-settlement-final-store-changelog-5 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:08.460+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Resetting offset for partition settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-3 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T03:11:08.463+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.476+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.485+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=REBALANCING process-total=11836 dropped-records-total=0 {}
+2026-10-08T03:11:08.487+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-1 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.563+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Finished restoring changelog settlement-streams-settlement-final-store-changelog-0 to store settlement-final-store with a total number of 0 records
+2026-10-08T03:11:08.563+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Finished restoring changelog settlement-streams-settlement-final-store-changelog-2 to store settlement-final-store with a total number of 0 records
+2026-10-08T03:11:08.563+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Finished restoring changelog settlement-streams-settlement-final-store-changelog-4 to store settlement-final-store with a total number of 0 records
+2026-10-08T03:11:08.563+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Finished restoring changelog settlement-streams-settlement-final-store-changelog-3 to store settlement-final-store with a total number of 0 records
+2026-10-08T03:11:08.563+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Finished restoring changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-0 to store KSTREAM-AGGREGATE-STATE-STORE-0000000011 with a total number of 0 records
+2026-10-08T03:11:08.563+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Finished restoring changelog settlement-streams-settlement-final-store-changelog-5 to store settlement-final-store with a total number of 0 records
+2026-10-08T03:11:08.563+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Finished restoring changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-2 to store KSTREAM-AGGREGATE-STATE-STORE-0000000011 with a total number of 0 records
+2026-10-08T03:11:08.563+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Finished restoring changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-4 to store KSTREAM-AGGREGATE-STATE-STORE-0000000011 with a total number of 0 records
+2026-10-08T03:11:08.563+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Finished restoring changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-3 to store KSTREAM-AGGREGATE-STATE-STORE-0000000011 with a total number of 0 records
+2026-10-08T03:11:08.563+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.i.StoreChangelogReader         : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Finished restoring changelog settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-5 to store KSTREAM-AGGREGATE-STATE-STORE-0000000011 with a total number of 0 records
+2026-10-08T03:11:08.568+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Assigned to partition(s): settlement-streams-settlement-final-store-changelog-2, settlement-streams-settlement-final-store-changelog-4, settlement-streams-settlement-final-store-changelog-3, settlement-streams-settlement-final-store-changelog-5, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-2, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-4, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-3, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-5
+2026-10-08T03:11:08.568+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateful active task 1_0 completed restoration
+2026-10-08T03:11:08.569+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition settlement-streams-by-merchant-repartition-0
+2026-10-08T03:11:08.569+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_0] Restored and ready to run
+2026-10-08T03:11:08.572+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Assigned to partition(s): settlement-streams-settlement-final-store-changelog-2, settlement-streams-settlement-final-store-changelog-4, settlement-streams-settlement-final-store-changelog-3, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-2, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-4, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-3
+2026-10-08T03:11:08.573+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateful active task 1_5 completed restoration
+2026-10-08T03:11:08.574+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition settlement-streams-by-merchant-repartition-5
+2026-10-08T03:11:08.576+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Assigned to partition(s): settlement-streams-settlement-final-store-changelog-2, settlement-streams-settlement-final-store-changelog-3, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-2, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-3
+2026-10-08T03:11:08.577+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateful active task 1_4 completed restoration
+2026-10-08T03:11:08.577+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_5] Restored and ready to run
+2026-10-08T03:11:08.578+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition settlement-streams-by-merchant-repartition-4
+2026-10-08T03:11:08.581+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Assigned to partition(s): settlement-streams-settlement-final-store-changelog-2, settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog-2
+2026-10-08T03:11:08.581+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateful active task 1_3 completed restoration
+2026-10-08T03:11:08.581+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_4] Restored and ready to run
+2026-10-08T03:11:08.581+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Requesting the log end offset for settlement-streams-by-merchant-repartition-0 in order to compute lag
+2026-10-08T03:11:08.584+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Unsubscribed all topics or patterns and assigned partitions
+2026-10-08T03:11:08.584+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Requesting the log end offset for settlement-streams-by-merchant-repartition-4 in order to compute lag
+2026-10-08T03:11:08.585+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Stateful active task 1_2 completed restoration
+2026-10-08T03:11:08.585+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Requesting the log end offset for settlement-streams-by-merchant-repartition-5 in order to compute lag
+2026-10-08T03:11:08.585+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition settlement-streams-by-merchant-repartition-3
+2026-10-08T03:11:08.585+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_3] Restored and ready to run
+2026-10-08T03:11:08.586+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Found no committed offset for partition settlement-streams-by-merchant-repartition-2
+2026-10-08T03:11:08.586+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_2] Restored and ready to run
+2026-10-08T03:11:08.586+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.StreamThread         : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] State transition from PARTITIONS_ASSIGNED to RUNNING
+2026-10-08T03:11:08.587+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] org.apache.kafka.streams.KafkaStreams    : stream-client [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c] State transition from REBALANCING to RUNNING
+2026-10-08T03:11:08.590+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=18215 dropped-records-total=0 {}
+2026-10-08T03:11:08.596+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Requesting the log end offset for settlement-streams-by-merchant-repartition-2 in order to compute lag
+2026-10-08T03:11:08.597+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Requesting the log end offset for settlement-streams-by-merchant-repartition-3 in order to compute lag
+2026-10-08T03:11:08.608+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-2 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.608+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-3 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.615+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-2 to compute lag as an outstanding request already exists
+2026-10-08T03:11:08.615+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.OffsetFetcherUtils   : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Not requesting the log end offset for settlement-streams-by-merchant-repartition-3 to compute lag as an outstanding request already exists
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.rocksdb.RocksDB in an unnamed module (jar:nested:/Users/user/Desktop/projects/settlement-service/settlement-streams/build/libs/settlement-streams-0.0.1-SNAPSHOT.jar/!BOOT-INF/lib/rocksdbjni-10.1.3.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-10-08T03:11:08.692+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=21268 dropped-records-total=0 {}
+2026-10-08T03:11:09.128+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.s.i.RocksDBTimestampedStore      : Opening store KSTREAM-AGGREGATE-STATE-STORE-0000000011.1790769600000 in regular mode
+2026-10-08T03:11:09.236+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=27126 dropped-records-total=0 {suppression-buffer-count-max[1_1]=27, suppression-buffer-size-max[1_1]=2443}
+2026-10-08T03:11:09.348+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=44670 dropped-records-total=0 {suppression-buffer-count-max[1_1]=27, suppression-buffer-size-max[1_1]=2443}
+2026-10-08T03:11:09.456+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=63522 dropped-records-total=0 {suppression-buffer-count-max[1_1]=32, suppression-buffer-size-max[1_1]=3110}
+2026-10-08T03:11:09.563+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=79762 dropped-records-total=0 {suppression-buffer-count-max[1_1]=32, suppression-buffer-size-max[1_1]=3110}
+2026-10-08T03:11:09.569+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.s.i.RocksDBTimestampedStore      : Opening store KSTREAM-AGGREGATE-STATE-STORE-0000000011.1790769600000 in regular mode
+2026-10-08T03:11:09.644+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.s.i.RocksDBTimestampedStore      : Opening store KSTREAM-AGGREGATE-STATE-STORE-0000000011.1790769600000 in regular mode
+2026-10-08T03:11:09.674+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=79762 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_3]=38, suppression-buffer-size-max[1_0]=2621, suppression-buffer-size-max[1_1]=3110, suppression-buffer-size-max[1_3]=3438}
+2026-10-08T03:11:09.721+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.s.i.RocksDBTimestampedStore      : Opening store KSTREAM-AGGREGATE-STATE-STORE-0000000011.1790769600000 in regular mode
+2026-10-08T03:11:09.777+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=79762 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-size-max[1_0]=2621, suppression-buffer-size-max[1_1]=3110, suppression-buffer-size-max[1_2]=3796, suppression-buffer-size-max[1_3]=3438}
+2026-10-08T03:11:09.803+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.s.i.RocksDBTimestampedStore      : Opening store KSTREAM-AGGREGATE-STATE-STORE-0000000011.1790769600000 in regular mode
+2026-10-08T03:11:09.891+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=98000 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-size-max[1_0]=2621, suppression-buffer-size-max[1_1]=3110, suppression-buffer-size-max[1_2]=3796, suppression-buffer-size-max[1_3]=3438, suppression-buffer-size-max[1_4]=3078}
+2026-10-08T03:11:10.001+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=114296 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-size-max[1_0]=2621, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=3796, suppression-buffer-size-max[1_3]=3438, suppression-buffer-size-max[1_4]=3078}
+2026-10-08T03:11:10.018+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.s.i.RocksDBTimestampedStore      : Opening store KSTREAM-AGGREGATE-STATE-STORE-0000000011.1790769600000 in regular mode
+2026-10-08T03:11:10.106+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=117000 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2621, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3078, suppression-buffer-size-max[1_5]=2263}
+2026-10-08T03:11:10.217+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=149980 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2621, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3078, suppression-buffer-size-max[1_5]=2263}
+2026-10-08T03:11:10.320+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=155353 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:10.423+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=189794 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:10.635+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=230463 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:10.841+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=246463 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:10.949+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=268475 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:11.052+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=289741 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:11.159+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=309556 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:11.268+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=318216 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:11.374+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=343200 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:11.484+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=348594 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:11.595+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=384894 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:11.798+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=412216 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:11.902+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=424361 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:12.003+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=442533 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:12.114+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=463986 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:12.218+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=476986 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:12.322+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=504324 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:12.540+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=542319 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:12.650+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=546359 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:12.751+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=583663 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:12.965+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=626734 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:13.170+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=648387 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:13.274+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=667068 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:13.377+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=694978 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:13.485+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=711733 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:13.588+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=726881 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:13.697+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=754378 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:13.807+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=781676 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:13.913+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=800378 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:14.015+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=804783 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:14.124+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=837378 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:14.228+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=850378 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:14.337+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=883378 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:14.444+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=885755 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:14.553+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=921716 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:14.757+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=956698 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:14.858+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=966730 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:14.967+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=974594 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:15.074+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=1002359 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:15.177+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=1005378 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:15.283+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=1044884 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:15.496+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=1079519 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:15.605+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=1091830 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:15.716+09:00  INFO 86792 --- [settlement-streams] [   scheduling-1] c.e.s.streams.StreamsMetricsLogger       : streams 지표 state=RUNNING process-total=1099860 dropped-records-total=0 {suppression-buffer-count-max[1_0]=29, suppression-buffer-count-max[1_1]=32, suppression-buffer-count-max[1_2]=42, suppression-buffer-count-max[1_3]=38, suppression-buffer-count-max[1_4]=34, suppression-buffer-count-max[1_5]=25, suppression-buffer-size-max[1_0]=2853, suppression-buffer-size-max[1_1]=3150, suppression-buffer-size-max[1_2]=4132, suppression-buffer-size-max[1_3]=3742, suppression-buffer-size-max[1_4]=3350, suppression-buffer-size-max[1_5]=2463}
+2026-10-08T03:11:16.496+09:00  INFO 86792 --- [settlement-streams] [ionShutdownHook] org.apache.kafka.streams.KafkaStreams    : stream-client [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c] State transition from RUNNING to PENDING_SHUTDOWN
+2026-10-08T03:11:16.496+09:00  INFO 86792 --- [settlement-streams] [a3c-CloseThread] o.a.k.s.p.internals.StreamThread         : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] Informed to shut down
+2026-10-08T03:11:16.497+09:00  INFO 86792 --- [settlement-streams] [a3c-CloseThread] o.a.k.s.p.internals.StreamThread         : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] State transition from RUNNING to PENDING_SHUTDOWN
+2026-10-08T03:11:16.497+09:00  INFO 86792 --- [settlement-streams] [a3c-CloseThread] org.apache.kafka.streams.KafkaStreams    : stream-client [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c] Shutting down 1 stream threads
+2026-10-08T03:11:16.524+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.StreamThread         : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] Shutting down clean
+2026-10-08T03:11:16.524+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] Shutting down state updater thread
+2026-10-08T03:11:16.524+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Unsubscribed all topics or patterns and assigned partitions
+2026-10-08T03:11:16.524+09:00  INFO 86792 --- [settlement-streams] [-StateUpdater-1] o.a.k.s.p.internals.DefaultStateUpdater  : state-updater [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1] State updater thread stopped
+2026-10-08T03:11:16.637+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_0] Suspended from RUNNING
+2026-10-08T03:11:16.638+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [0_0] Closing record collector clean
+2026-10-08T03:11:16.638+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_0] Closed clean
+2026-10-08T03:11:16.638+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_1] Suspended from RUNNING
+2026-10-08T03:11:16.638+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [0_1] Closing record collector clean
+2026-10-08T03:11:16.638+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_1] Closed clean
+2026-10-08T03:11:16.638+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_2] Suspended from RUNNING
+2026-10-08T03:11:16.639+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [0_2] Closing record collector clean
+2026-10-08T03:11:16.639+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_2] Closed clean
+2026-10-08T03:11:16.639+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_3] Suspended from RUNNING
+2026-10-08T03:11:16.639+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [0_3] Closing record collector clean
+2026-10-08T03:11:16.639+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_3] Closed clean
+2026-10-08T03:11:16.639+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_4] Suspended from RUNNING
+2026-10-08T03:11:16.639+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [0_4] Closing record collector clean
+2026-10-08T03:11:16.639+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_4] Closed clean
+2026-10-08T03:11:16.639+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_5] Suspended from RUNNING
+2026-10-08T03:11:16.639+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [0_5] Closing record collector clean
+2026-10-08T03:11:16.639+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [0_5] Closed clean
+2026-10-08T03:11:16.640+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_0] Suspended from RUNNING
+2026-10-08T03:11:16.641+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_0] Closing record collector clean
+2026-10-08T03:11:16.641+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_0] Closed clean
+2026-10-08T03:11:16.641+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_1] Suspended from RUNNING
+2026-10-08T03:11:16.642+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_1] Closing record collector clean
+2026-10-08T03:11:16.642+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_1] Closed clean
+2026-10-08T03:11:16.642+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_2] Suspended from RUNNING
+2026-10-08T03:11:16.643+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_2] Closing record collector clean
+2026-10-08T03:11:16.643+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_2] Closed clean
+2026-10-08T03:11:16.643+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_3] Suspended from RUNNING
+2026-10-08T03:11:16.644+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_3] Closing record collector clean
+2026-10-08T03:11:16.644+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_3] Closed clean
+2026-10-08T03:11:16.644+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_4] Suspended from RUNNING
+2026-10-08T03:11:16.645+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_4] Closing record collector clean
+2026-10-08T03:11:16.645+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_4] Closed clean
+2026-10-08T03:11:16.645+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_5] Suspended from RUNNING
+2026-10-08T03:11:16.645+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.RecordCollectorImpl  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] stream-task [1_5] Closing record collector clean
+2026-10-08T03:11:16.645+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.StreamTask   : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] task [1_5] Closed clean
+2026-10-08T03:11:16.646+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-producer, transactionalId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-1] Closing the Kafka producer with timeoutMillis = 9223372036854775807 ms.
+2026-10-08T03:11:16.647+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-10-08T03:11:16.647+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-10-08T03:11:16.647+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-10-08T03:11:16.648+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-10-08T03:11:16.648+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.producer for settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-producer unregistered
+2026-10-08T03:11:16.648+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.processor.internals.TaskManager  : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] Shutdown complete
+2026-10-08T03:11:16.648+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Unsubscribed all topics or patterns and assigned partitions
+2026-10-08T03:11:16.649+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Revoke previously assigned partitions [payment-events-0, payment-events-1, payment-events-2, payment-events-3, payment-events-4, payment-events-5, settlement-streams-by-merchant-repartition-0, settlement-streams-by-merchant-repartition-1, settlement-streams-by-merchant-repartition-2, settlement-streams-by-merchant-repartition-3, settlement-streams-by-merchant-repartition-4, settlement-streams-by-merchant-repartition-5]
+2026-10-08T03:11:16.649+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.StreamThread         : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] partition revocation took 0 ms.
+2026-10-08T03:11:16.649+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-10-08T03:11:16.649+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer, groupId=settlement-streams] Request joining group due to: consumer pro-actively leaving the group
+2026-10-08T03:11:16.719+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-10-08T03:11:16.719+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-10-08T03:11:16.719+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-10-08T03:11:16.719+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-10-08T03:11:16.720+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1-consumer unregistered
+2026-10-08T03:11:16.720+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Node 3 sent an invalid full fetch response with extraIds=(uNGHoFROQPaEE7tqwx7cHA, 7F_5fLvZRxyyyp5N9fijMw), response=()
+2026-10-08T03:11:16.721+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Node 1 sent an invalid full fetch response with extraIds=(uNGHoFROQPaEE7tqwx7cHA, 7F_5fLvZRxyyyp5N9fijMw), response=()
+2026-10-08T03:11:16.721+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer, groupId=null] Node 2 sent an invalid full fetch response with extraIds=(uNGHoFROQPaEE7tqwx7cHA, 7F_5fLvZRxyyyp5N9fijMw), response=()
+2026-10-08T03:11:16.721+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-10-08T03:11:16.721+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-10-08T03:11:16.721+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-10-08T03:11:16.721+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-10-08T03:11:16.721+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StateUpdater-1-restore-consumer unregistered
+2026-10-08T03:11:16.722+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.StreamThread         : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] State transition from PENDING_SHUTDOWN to DEAD
+2026-10-08T03:11:16.722+09:00  INFO 86792 --- [settlement-streams] [-StreamThread-1] o.a.k.s.p.internals.StreamThread         : stream-thread [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-StreamThread-1] Shutdown complete
+2026-10-08T03:11:16.722+09:00  INFO 86792 --- [settlement-streams] [a3c-CloseThread] org.apache.kafka.streams.KafkaStreams    : stream-client [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c] Shutdown 1 stream threads complete
+2026-10-08T03:11:16.722+09:00  INFO 86792 --- [settlement-streams] [a3c-CloseThread] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-10-08T03:11:16.722+09:00  INFO 86792 --- [settlement-streams] [a3c-CloseThread] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-10-08T03:11:16.722+09:00  INFO 86792 --- [settlement-streams] [a3c-CloseThread] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-10-08T03:11:16.722+09:00  INFO 86792 --- [settlement-streams] [a3c-CloseThread] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-10-08T03:11:16.722+09:00  INFO 86792 --- [settlement-streams] [f09b6ca3c-admin] o.a.kafka.common.utils.AppInfoParser     : App info kafka.admin.client for settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c-admin unregistered
+2026-10-08T03:11:16.723+09:00  INFO 86792 --- [settlement-streams] [f09b6ca3c-admin] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-10-08T03:11:16.723+09:00  INFO 86792 --- [settlement-streams] [f09b6ca3c-admin] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-10-08T03:11:16.723+09:00  INFO 86792 --- [settlement-streams] [f09b6ca3c-admin] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-10-08T03:11:16.723+09:00  INFO 86792 --- [settlement-streams] [f09b6ca3c-admin] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-10-08T03:11:16.723+09:00  INFO 86792 --- [settlement-streams] [a3c-CloseThread] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-10-08T03:11:16.723+09:00  INFO 86792 --- [settlement-streams] [a3c-CloseThread] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-10-08T03:11:16.723+09:00  INFO 86792 --- [settlement-streams] [a3c-CloseThread] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.streams.internals.metrics.StreamsClientMetricsDelegatingReporter
+2026-10-08T03:11:16.723+09:00  INFO 86792 --- [settlement-streams] [a3c-CloseThread] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-10-08T03:11:16.723+09:00  INFO 86792 --- [settlement-streams] [a3c-CloseThread] org.apache.kafka.streams.KafkaStreams    : stream-client [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c] State transition from PENDING_SHUTDOWN to NOT_RUNNING
+2026-10-08T03:11:16.723+09:00  INFO 86792 --- [settlement-streams] [ionShutdownHook] org.apache.kafka.streams.KafkaStreams    : stream-client [settlement-streams-904464e3-a087-4393-a1ae-b79f09b6ca3c] Streams client stopped completely

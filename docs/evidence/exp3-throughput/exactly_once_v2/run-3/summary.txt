@@ -1,0 +1,1 @@
+events=550198 elapsed=5.51s throughput=99,818 events/s (로그 간격 0.1s)

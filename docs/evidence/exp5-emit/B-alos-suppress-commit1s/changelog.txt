@@ -1,0 +1,3 @@
+settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog 10184
+settlement-streams-event-id-dedupe-changelog 26344
+settlement-streams-settlement-final-store-changelog 10204

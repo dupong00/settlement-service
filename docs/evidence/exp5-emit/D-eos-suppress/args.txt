@@ -1,0 +1,1 @@
+--spring.kafka.streams.properties.processing.guarantee=exactly_once_v2

@@ -1,0 +1,16 @@
+{"events":59509,"late":0}
+[12:29:53] kill -9 payment-api pid=50066 (발행 시작 후 122s), outbox 남은 행 0
+scripts/experiment/exp4-publisher-kill.sh: line 23: 50066 Killed: 9               nohup java -jar "$PAYMENT_JAR" ${PAYMENT_ARGS:-} >> "$1" 2>&1
+[12:30:05] payment-api restarted
+{"events":200,"late":0}
+원장 59709건, payment-events 24391건
+원본 2026-10-07 35304건 1,477,182,400원
+diffSum -455,344,600원, 불일치 가맹점 20곳 (과다 0곳, 과소 20곳)
+{"events":59484,"late":0}
+[12:37:01] kill -9 payment-api pid=51662 (발행 시작 후 126s), outbox 남은 행 34216
+scripts/experiment/exp4-publisher-kill.sh: line 23: 51662 Killed: 9               nohup java -jar "$PAYMENT_JAR" ${PAYMENT_ARGS:-} >> "$1" 2>&1
+[12:37:13] payment-api restarted
+{"events":200,"late":0}
+원장 59684건, payment-events 59684건
+원본 2026-10-07 35373건 1,476,602,800원
+diffSum 0원, 불일치 가맹점 0곳 (과다 0곳, 과소 0곳)

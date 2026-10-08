@@ -1,0 +1,82 @@
+{"events":549949,"late":0}
+scripts/experiment/exp3-throughput.sh: line 21: END�: unbound variable
+{"events":549761,"late":0}
+scripts/experiment/exp3-throughput.sh: line 21: END�: unbound variable
+{"events":59383,"late":0}
+[02:26:31] kill -STOP A pid=75842 (발행 시작 후 110s)
+[02:26:56] kill -CONT A
+{"date":"2026-10-07","merchants":20,"diffSum":116424600,"mismatches":[{"merchantId":"m-0","truth":75267400,"booked":82329700,"diff":7062300},{"merchantId":"m-1","truth":72253800,"booked":77688200,"diff":5434400},{"merchantId":"m-10","truth":72985100,"booked":78583600,"diff":5598500},{"merchantId":"m-11","truth":74754100,"booked":80066300,"diff":5312200},{"merchantId":"m-12","truth":71538700,"booked":77388700,"diff":5850000},{"merchantId":"m-13","truth":75453700,"booked":81423800,"diff":5970100},{"merchantId":"m-14","truth":73884100,"booked":79733200,"diff":5849100},{"merchantId":"m-15","truth":77306200,"booked":82220300,"diff":4914100},{"merchantId":"m-16","truth":74362800,"booked":80420300,"diff":6057500},{"merchantId":"m-17","truth":76236600,"booked":81649100,"diff":5412500},{"merchantId":"m-18","truth":74471500,"booked":80356500,"diff":5885000},{"merchantId":"m-19","truth":73573400,"booked":79837800,"diff":6264400},{"merchantId":"m-2","truth":72483400,"booked":77282600,"diff":4799200},{"merchantId":"m-3","truth":73599200,"booked":80191900,"diff":6592700},{"merchantId":"m-4","truth":74641700,"booked":81704000,"diff":7062300},{"merchantId":"m-5","truth":75261500,"booked":80484000,"diff":5222500},{"merchantId":"m-6","truth":73743700,"booked":78718700,"diff":4975000},{"merchantId":"m-7","truth":76668100,"booked":83760600,"diff":7092500},{"merchantId":"m-8","truth":71597800,"booked":76917700,"diff":5319900},{"merchantId":"m-9","truth":75746600,"booked":81497000,"diff":5750400}]}
+원본 2026-10-07 35420건 1,785,479,600원
+diffSum 116,424,600원, 불일치 가맹점 20곳 (과다 20곳)
+{"events":59520,"late":0}
+[02:32:44] kill -STOP A pid=77404 (발행 시작 후 96s)
+[02:33:09] kill -CONT A
+{"date":"2026-10-07","merchants":20,"diffSum":0,"mismatches":[]}
+원본 2026-10-07 35408건 1,798,340,800원
+diffSum 0원, 불일치 가맹점 0곳 (과다 0곳)
+{"events":59331,"late":0}
+[02:39:41] kill -9 pid=78879 (발행 시작 후 137s)
+[02:40:26] restarted
+{"date":"2026-10-07","merchants":20,"diffSum":0,"mismatches":[]}
+원본 2026-10-07 35345건 1,783,575,300원
+diffSum 0원, 불일치 가맹점 0곳 (과다 0곳)
+{"events":59352,"late":0}
+[02:46:10] kill -9 pid=80422 (발행 시작 후 126s)
+[02:46:55] restarted
+{"date":"2026-10-07","merchants":20,"diffSum":55579700,"mismatches":[{"merchantId":"m-0","truth":73700000,"booked":76569500,"diff":2869500},{"merchantId":"m-1","truth":73553700,"booked":75749600,"diff":2195900},{"merchantId":"m-10","truth":73215000,"booked":76248800,"diff":3033800},{"merchantId":"m-11","truth":72432400,"booked":75394800,"diff":2962400},{"merchantId":"m-12","truth":73172400,"booked":75858000,"diff":2685600},{"merchantId":"m-13","truth":75539500,"booked":79177700,"diff":3638200},{"merchantId":"m-14","truth":75596800,"booked":78581200,"diff":2984400},{"merchantId":"m-15","truth":74150100,"booked":77203300,"diff":3053200},{"merchantId":"m-16","truth":72056200,"booked":74135700,"diff":2079500},{"merchantId":"m-17","truth":71135600,"booked":73613900,"diff":2478300},{"merchantId":"m-18","truth":74181700,"booked":76464500,"diff":2282800},{"merchantId":"m-19","truth":79428400,"booked":83105900,"diff":3677500},{"merchantId":"m-2","truth":75399500,"booked":77984200,"diff":2584700},{"merchantId":"m-3","truth":74927000,"booked":77386400,"diff":2459400},{"merchantId":"m-4","truth":74075000,"booked":76264400,"diff":2189400},{"merchantId":"m-5","truth":75711100,"booked":78787000,"diff":3075900},{"merchantId":"m-6","truth":73259600,"booked":76499500,"diff":3239900},{"merchantId":"m-7","truth":72598900,"booked":74949700,"diff":2350800},{"merchantId":"m-8","truth":74660100,"booked":77253100,"diff":2593000},{"merchantId":"m-9","truth":72805800,"booked":75951300,"diff":3145500}]}
+원본 2026-10-07 35362건 1,784,188,800원
+diffSum 55,579,700원, 불일치 가맹점 20곳 (과다 20곳)
+{"events":59344,"late":0}
+[02:52:30] kill -STOP A pid=81922 (발행 시작 후 93s)
+[02:52:55] kill -CONT A
+{"date":"2026-10-07","merchants":20,"diffSum":68057100,"mismatches":[{"merchantId":"m-0","truth":74905700,"booked":78446400,"diff":3540700},{"merchantId":"m-1","truth":74235100,"booked":78687600,"diff":4452500},{"merchantId":"m-10","truth":77947100,"booked":81348000,"diff":3400900},{"merchantId":"m-11","truth":75460800,"booked":78900800,"diff":3440000},{"merchantId":"m-12","truth":74584300,"booked":77734400,"diff":3150100},{"merchantId":"m-13","truth":75981800,"booked":79815000,"diff":3833200},{"merchantId":"m-14","truth":73123400,"booked":76997000,"diff":3873600},{"merchantId":"m-15","truth":74066500,"booked":77684400,"diff":3617900},{"merchantId":"m-16","truth":77135800,"booked":80733000,"diff":3597200},{"merchantId":"m-17","truth":75970300,"booked":78730700,"diff":2760400},{"merchantId":"m-18","truth":75369100,"booked":78512500,"diff":3143400},{"merchantId":"m-19","truth":75836600,"booked":78939100,"diff":3102500},{"merchantId":"m-2","truth":70419800,"booked":74273000,"diff":3853200},{"merchantId":"m-3","truth":73473300,"booked":76473400,"diff":3000100},{"merchantId":"m-4","truth":76353700,"booked":78820200,"diff":2466500},{"merchantId":"m-5","truth":69451600,"booked":72141900,"diff":2690300},{"merchantId":"m-6","truth":71584000,"booked":75264200,"diff":3680200},{"merchantId":"m-7","truth":76399900,"booked":79896300,"diff":3496400},{"merchantId":"m-8","truth":73262800,"booked":76526900,"diff":3264100},{"merchantId":"m-9","truth":71492800,"booked":75186700,"diff":3693900}]}
+원본 2026-10-07 35362건 1,780,844,200원
+diffSum 68,057,100원, 불일치 가맹점 20곳 (과다 20곳)
+{"events":549947,"late":0}
+[02:57:16] payment-events 549947건 적재
+events=549947 elapsed=3.0s throughput=181,082 events/s (로그 간격 0.5s)
+{"events":59391,"late":0}
+[02:59:41] kill -9 pid=83658 (발행 시작 후 111s)
+[03:00:25] restarted
+{"date":"2026-10-07","merchants":20,"diffSum":0,"mismatches":[]}
+원본 2026-10-07 35565건 1,793,514,300원
+diffSum 0원, 불일치 가맹점 0곳 (과다 0곳)
+{"events":59374,"late":0}
+[03:06:35] kill -STOP A pid=85287 (발행 시작 후 113s)
+[03:07:00] kill -CONT A
+{"date":"2026-10-07","merchants":20,"diffSum":0,"mismatches":[]}
+원본 2026-10-07 35300건 1,774,593,700원
+diffSum 0원, 불일치 가맹점 0곳 (과다 0곳)
+{"events":549930,"late":0}
+[03:11:03] payment-events 549930건 적재
+events=549930 elapsed=7.65s throughput=71,905 events/s (로그 간격 0.1s)
+{"events":59442,"late":0}
+[03:13:35] kill -9 pid=87075 (발행 시작 후 115s)
+[03:14:21] restarted
+{"date":"2026-10-07","merchants":20,"diffSum":214679400,"mismatches":[{"merchantId":"m-0","truth":74942000,"booked":86804900,"diff":11862900},{"merchantId":"m-1","truth":73479600,"booked":84896100,"diff":11416500},{"merchantId":"m-10","truth":71768900,"booked":80884400,"diff":9115500},{"merchantId":"m-11","truth":79913600,"booked":91599500,"diff":11685900},{"merchantId":"m-12","truth":71584900,"booked":82946800,"diff":11361900},{"merchantId":"m-13","truth":74749500,"booked":84407300,"diff":9657800},{"merchantId":"m-14","truth":73335600,"booked":83271700,"diff":9936100},{"merchantId":"m-15","truth":76839600,"booked":88193400,"diff":11353800},{"merchantId":"m-16","truth":74808100,"booked":85373000,"diff":10564900},{"merchantId":"m-17","truth":72844600,"booked":83059800,"diff":10215200},{"merchantId":"m-18","truth":72094000,"booked":82933000,"diff":10839000},{"merchantId":"m-19","truth":73362100,"booked":83895800,"diff":10533700},{"merchantId":"m-2","truth":73163500,"booked":82933800,"diff":9770300},{"merchantId":"m-3","truth":77439800,"booked":88905100,"diff":11465300},{"merchantId":"m-4","truth":75139600,"booked":86247500,"diff":11107900},{"merchantId":"m-5","truth":72002100,"booked":82388400,"diff":10386300},{"merchantId":"m-6","truth":72739500,"booked":83030400,"diff":10290900},{"merchantId":"m-7","truth":74696800,"booked":85452000,"diff":10755200},{"merchantId":"m-8","truth":74828400,"booked":87030100,"diff":12201700},{"merchantId":"m-9","truth":74949100,"booked":85107700,"diff":10158600}]}
+원본 2026-10-07 35469건 1,788,020,100원
+diffSum 214,679,400원, 불일치 가맹점 20곳 (과다 20곳)
+{"events":59437,"late":0}
+[03:20:31] kill -STOP A pid=88547 (발행 시작 후 118s)
+[03:20:56] kill -CONT A
+{"date":"2026-10-07","merchants":20,"diffSum":48394500,"mismatches":[{"merchantId":"m-0","truth":69354700,"booked":71299800,"diff":1945100},{"merchantId":"m-1","truth":72779700,"booked":75164500,"diff":2384800},{"merchantId":"m-10","truth":74327200,"booked":76864700,"diff":2537500},{"merchantId":"m-11","truth":77210100,"booked":79783400,"diff":2573300},{"merchantId":"m-12","truth":76967700,"booked":78478100,"diff":1510400},{"merchantId":"m-13","truth":74958700,"booked":78237600,"diff":3278900},{"merchantId":"m-14","truth":74523200,"booked":77653900,"diff":3130700},{"merchantId":"m-15","truth":74978100,"booked":77573000,"diff":2594900},{"merchantId":"m-16","truth":72966600,"booked":75194700,"diff":2228100},{"merchantId":"m-17","truth":73656800,"booked":76317800,"diff":2661000},{"merchantId":"m-18","truth":74043400,"booked":76040300,"diff":1996900},{"merchantId":"m-19","truth":74160000,"booked":76598500,"diff":2438500},{"merchantId":"m-2","truth":75309300,"booked":77878400,"diff":2569100},{"merchantId":"m-3","truth":73966300,"booked":76185400,"diff":2219100},{"merchantId":"m-4","truth":73784600,"booked":75542900,"diff":1758300},{"merchantId":"m-5","truth":75307600,"booked":78152000,"diff":2844400},{"merchantId":"m-6","truth":75466300,"booked":78541800,"diff":3075500},{"merchantId":"m-7","truth":76053000,"booked":78207700,"diff":2154700},{"merchantId":"m-8","truth":70781000,"booked":72515600,"diff":1734600},{"merchantId":"m-9","truth":70581900,"booked":73340600,"diff":2758700}]}
+원본 2026-10-07 35421건 1,781,960,200원
+diffSum 48,394,500원, 불일치 가맹점 20곳 (과다 20곳)
+{"events":549965,"late":0}
+[03:24:52] payment-events 549965건 적재
+events=549965 elapsed=3.09s throughput=177,982 events/s (로그 간격 0.1s)
+{"events":59346,"late":0}
+[03:27:36] kill -9 pid=90249 (발행 시작 후 131s)
+[03:28:22] restarted
+{"date":"2026-10-07","merchants":20,"diffSum":0,"mismatches":[]}
+원본 2026-10-07 35339건 1,787,495,700원
+diffSum 0원, 불일치 가맹점 0곳 (과다 0곳)
+{"events":59384,"late":0}
+[03:33:57] kill -STOP A pid=91681 (발행 시작 후 99s)
+[03:34:23] kill -CONT A
+{"date":"2026-10-07","merchants":20,"diffSum":0,"mismatches":[]}
+원본 2026-10-07 35381건 1,787,497,900원
+diffSum 0원, 불일치 가맹점 0곳 (과다 0곳)
+{"events":550198,"late":0}
+[03:38:38] payment-events 550198건 적재
+events=550198 elapsed=5.51s throughput=99,818 events/s (로그 간격 0.1s)

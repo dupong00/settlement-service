@@ -1,0 +1,1 @@
+--settlement.emit-mode=ON_WINDOW_CLOSE

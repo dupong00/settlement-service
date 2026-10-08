@@ -1,0 +1,375 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.0)
+
+2026-10-08T11:42:51.266+09:00  INFO 36080 --- [payment-api] [           main] c.example.payment.PaymentApiApplication  : Starting PaymentApiApplication v0.0.1-SNAPSHOT using Java 25.0.4 with PID 36080 (/Users/user/Desktop/projects/settlement-service/payment-api/build/libs/payment-api-0.0.1-SNAPSHOT.jar started by user in /Users/user/Desktop/projects/settlement-service)
+2026-10-08T11:42:51.268+09:00  INFO 36080 --- [payment-api] [           main] c.example.payment.PaymentApiApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-10-08T11:42:51.594+09:00  INFO 36080 --- [payment-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-10-08T11:42:51.618+09:00  INFO 36080 --- [payment-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 18 ms. Found 1 JPA repository interface.
+2026-10-08T11:42:51.830+09:00  INFO 36080 --- [payment-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-10-08T11:42:51.837+09:00  INFO 36080 --- [payment-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-10-08T11:42:51.837+09:00  INFO 36080 --- [payment-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.22]
+2026-10-08T11:42:51.846+09:00  INFO 36080 --- [payment-api] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 549 ms
+2026-10-08T11:42:51.981+09:00  INFO 36080 --- [payment-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-08T11:42:52.152+09:00  INFO 36080 --- [payment-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@684ce74c
+2026-10-08T11:42:52.153+09:00  INFO 36080 --- [payment-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-08T11:42:52.166+09:00  INFO 36080 --- [payment-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:23306/payment?rewriteBatchedStatements=true (MySQL 8.4)
+2026-10-08T11:42:52.216+09:00  INFO 36080 --- [payment-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.013s)
+2026-10-08T11:42:52.223+09:00  INFO 36080 --- [payment-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `payment`: 2
+2026-10-08T11:42:52.225+09:00  INFO 36080 --- [payment-api] [           main] o.f.core.internal.command.DbMigrate      : Schema `payment` is up to date. No migration necessary.
+2026-10-08T11:42:52.277+09:00  INFO 36080 --- [payment-api] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-10-08T11:42:52.297+09:00  INFO 36080 --- [payment-api] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.1.Final
+2026-10-08T11:42:52.454+09:00  INFO 36080 --- [payment-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-10-08T11:42:52.484+09:00  INFO 36080 --- [payment-api] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:23306/payment?rewriteBatchedStatements=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: payment/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-10-08T11:42:52.760+09:00  INFO 36080 --- [payment-api] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-10-08T11:42:52.762+09:00  INFO 36080 --- [payment-api] [           main] org.hibernate.orm.jdbc.batch             : HHH100501: Automatic JDBC statement batching enabled (maximum batch size 500)
+2026-10-08T11:42:52.775+09:00  INFO 36080 --- [payment-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-10-08T11:42:52.810+09:00  INFO 36080 --- [payment-api] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-10-08T11:42:53.106+09:00  INFO 36080 --- [payment-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-10-08T11:42:53.117+09:00  INFO 36080 --- [payment-api] [           main] c.example.payment.PaymentApiApplication  : Started PaymentApiApplication in 2.048 seconds (process running for 2.28)
+2026-10-08T11:42:53.920+09:00  INFO 36080 --- [payment-api] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-10-08T11:42:53.920+09:00  INFO 36080 --- [payment-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-10-08T11:42:53.921+09:00  INFO 36080 --- [payment-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-10-08T11:43:00.473+09:00  INFO 36080 --- [payment-api] [   scheduling-1] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [localhost:19092, localhost:29092, localhost:39092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = payment-api-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2026-10-08T11:43:00.484+09:00  INFO 36080 --- [payment-api] [   scheduling-1] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-10-08T11:43:00.517+09:00  INFO 36080 --- [payment-api] [   scheduling-1] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=payment-api-producer-1] Instantiated an idempotent producer.
+2026-10-08T11:43:00.529+09:00  INFO 36080 --- [payment-api] [   scheduling-1] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-10-08T11:43:00.529+09:00  INFO 36080 --- [payment-api] [   scheduling-1] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-10-08T11:43:00.529+09:00  INFO 36080 --- [payment-api] [   scheduling-1] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1791427380528
+2026-10-08T11:43:00.642+09:00  INFO 36080 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Cluster ID: 9pQ2xVt7RkGd3sWmLc5yAa
+2026-10-08T11:43:00.642+09:00  INFO 36080 --- [payment-api] [-api-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-api-producer-1] ProducerId set to 27 with epoch 0
+2026-10-08T11:43:00.665+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:01.645+09:00  INFO 36080 --- [payment-api] [nio-8080-exec-2] c.e.p.service.PaymentGenerateService     : 결제 이벤트 생성 mode=OUTBOX events=59479 late=0 base=2026-10-07T14:57Z
+2026-10-08T11:43:03.851+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:06.903+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:09.963+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:13.024+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:16.070+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:19.105+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:22.149+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:25.187+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:28.229+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:31.273+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:34.321+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:37.358+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:40.394+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:43.432+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:46.474+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:49.520+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:52.555+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:55.597+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:43:58.623+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+2026-10-08T11:44:01.675+09:00  INFO 36080 --- [payment-api] [   scheduling-1] com.example.payment.kafka.OutboxRelay    : 실험용 장애 주입: 발행 후 삭제 전 3000ms 대기
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.0)
+
+2026-10-08T11:44:08.400+09:00  INFO 36404 --- [payment-api] [           main] c.example.payment.PaymentApiApplication  : Starting PaymentApiApplication v0.0.1-SNAPSHOT using Java 25.0.4 with PID 36404 (/Users/user/Desktop/projects/settlement-service/payment-api/build/libs/payment-api-0.0.1-SNAPSHOT.jar started by user in /Users/user/Desktop/projects/settlement-service)
+2026-10-08T11:44:08.402+09:00  INFO 36404 --- [payment-api] [           main] c.example.payment.PaymentApiApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-10-08T11:44:08.645+09:00  INFO 36404 --- [payment-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-10-08T11:44:08.659+09:00  INFO 36404 --- [payment-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 11 ms. Found 1 JPA repository interface.
+2026-10-08T11:44:08.817+09:00  INFO 36404 --- [payment-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-10-08T11:44:08.822+09:00  INFO 36404 --- [payment-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-10-08T11:44:08.822+09:00  INFO 36404 --- [payment-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.22]
+2026-10-08T11:44:08.830+09:00  INFO 36404 --- [payment-api] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 406 ms
+2026-10-08T11:44:08.924+09:00  INFO 36404 --- [payment-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-08T11:44:09.041+09:00  INFO 36404 --- [payment-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@65593327
+2026-10-08T11:44:09.042+09:00  INFO 36404 --- [payment-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-08T11:44:09.055+09:00  INFO 36404 --- [payment-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:23306/payment?rewriteBatchedStatements=true (MySQL 8.4)
+2026-10-08T11:44:09.096+09:00  INFO 36404 --- [payment-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.009s)
+2026-10-08T11:44:09.103+09:00  INFO 36404 --- [payment-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `payment`: 2
+2026-10-08T11:44:09.104+09:00  INFO 36404 --- [payment-api] [           main] o.f.core.internal.command.DbMigrate      : Schema `payment` is up to date. No migration necessary.
+2026-10-08T11:44:09.142+09:00  INFO 36404 --- [payment-api] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-10-08T11:44:09.159+09:00  INFO 36404 --- [payment-api] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.1.Final
+2026-10-08T11:44:09.291+09:00  INFO 36404 --- [payment-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-10-08T11:44:09.323+09:00  INFO 36404 --- [payment-api] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:23306/payment?rewriteBatchedStatements=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: payment/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-10-08T11:44:09.568+09:00  INFO 36404 --- [payment-api] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-10-08T11:44:09.569+09:00  INFO 36404 --- [payment-api] [           main] org.hibernate.orm.jdbc.batch             : HHH100501: Automatic JDBC statement batching enabled (maximum batch size 500)
+2026-10-08T11:44:09.583+09:00  INFO 36404 --- [payment-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-10-08T11:44:09.607+09:00  INFO 36404 --- [payment-api] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-10-08T11:44:09.797+09:00  INFO 36404 --- [payment-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-10-08T11:44:09.808+09:00  INFO 36404 --- [payment-api] [           main] c.example.payment.PaymentApiApplication  : Started PaymentApiApplication in 1.565 seconds (process running for 1.753)
+2026-10-08T11:44:09.829+09:00  INFO 36404 --- [payment-api] [   scheduling-1] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [localhost:19092, localhost:29092, localhost:39092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = payment-api-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2026-10-08T11:44:09.837+09:00  INFO 36404 --- [payment-api] [   scheduling-1] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-10-08T11:44:09.876+09:00  INFO 36404 --- [payment-api] [   scheduling-1] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=payment-api-producer-1] Instantiated an idempotent producer.
+2026-10-08T11:44:09.892+09:00  INFO 36404 --- [payment-api] [   scheduling-1] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-10-08T11:44:09.892+09:00  INFO 36404 --- [payment-api] [   scheduling-1] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-10-08T11:44:09.892+09:00  INFO 36404 --- [payment-api] [   scheduling-1] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1791427449891
+2026-10-08T11:44:09.985+09:00  INFO 36404 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Cluster ID: 9pQ2xVt7RkGd3sWmLc5yAa
+2026-10-08T11:44:09.985+09:00  INFO 36404 --- [payment-api] [-api-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-api-producer-1] ProducerId set to 28 with epoch 0
+2026-10-08T11:44:10.092+09:00  INFO 36404 --- [payment-api] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-10-08T11:44:10.092+09:00  INFO 36404 --- [payment-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-10-08T11:44:10.093+09:00  INFO 36404 --- [payment-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-10-08T11:49:08.153+09:00  INFO 36404 --- [payment-api] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-10-08T11:49:08.156+09:00  INFO 36404 --- [payment-api] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-10-08T11:49:08.158+09:00  INFO 36404 --- [payment-api] [ionShutdownHook] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=payment-api-producer-1] Closing the Kafka producer with timeoutMillis = 30000 ms.
+2026-10-08T11:49:08.161+09:00  INFO 36404 --- [payment-api] [ionShutdownHook] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-10-08T11:49:08.161+09:00  INFO 36404 --- [payment-api] [ionShutdownHook] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-10-08T11:49:08.161+09:00  INFO 36404 --- [payment-api] [ionShutdownHook] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-10-08T11:49:08.161+09:00  INFO 36404 --- [payment-api] [ionShutdownHook] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-10-08T11:49:08.161+09:00  INFO 36404 --- [payment-api] [ionShutdownHook] o.a.kafka.common.utils.AppInfoParser     : App info kafka.producer for payment-api-producer-1 unregistered
+2026-10-08T11:49:08.162+09:00  INFO 36404 --- [payment-api] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-10-08T11:49:08.163+09:00  INFO 36404 --- [payment-api] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-10-08T11:49:08.165+09:00  INFO 36404 --- [payment-api] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

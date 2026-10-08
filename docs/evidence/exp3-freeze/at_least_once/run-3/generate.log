@@ -1,0 +1,3 @@
+{"events":59437,"late":0}
+[03:20:31] kill -STOP A pid=88547 (발행 시작 후 118s)
+[03:20:56] kill -CONT A

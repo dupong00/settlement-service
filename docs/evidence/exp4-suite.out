@@ -1,0 +1,40 @@
+{"events":59344,"late":0}
+[11:28:52] kill -9 payment-api pid=30987 (발행 시작 후 116s), outbox 남은 행 0
+scripts/experiment/exp4-publisher-kill.sh: line 23: 30987 Killed: 9               nohup java -jar "$PAYMENT_JAR" ${PAYMENT_ARGS:-} >> "$1" 2>&1
+[11:29:04] payment-api restarted
+원본 2026-10-07 35291건 1,781,042,500원
+diffSum -1,484,569,500원, 불일치 가맹점 20곳 (과다 0곳, 과소 20곳)
+{"events":59426,"late":0}
+[11:35:47] kill -9 payment-api pid=32974 (발행 시작 후 128s), outbox 남은 행 33649
+scripts/experiment/exp4-publisher-kill.sh: line 23: 32974 Killed: 9               nohup java -jar "$PAYMENT_JAR" ${PAYMENT_ARGS:-} >> "$1" 2>&1
+[11:36:00] payment-api restarted
+원본 2026-10-07 35329건 1,777,793,200원
+diffSum 0원, 불일치 가맹점 0곳 (과다 0곳, 과소 0곳)
+{"events":59479,"late":0}
+[11:44:02] kill -9 payment-api pid=36080 (발행 후 삭제 전 대기 중), outbox 남은 행 49949
+scripts/experiment/exp4-relay-duplicate.sh: line 28: 36080 Killed: 9               nohup java -jar "$PAYMENT_JAR" ${PAYMENT_ARGS:-} >> "$1" 2>&1
+[11:44:10] payment-api restarted
+Streams가 걸러낸 중복 0건
+원본 2026-10-07 35427건 1,487,082,700원
+diffSum 20,823,900원, 불일치 가맹점 20곳 (과다 20곳, 과소 0곳)
+{"events":59432,"late":0}
+[11:50:36] kill -9 payment-api pid=38667 (발행 후 삭제 전 대기 중), outbox 남은 행 49389
+scripts/experiment/exp4-relay-duplicate.sh: line 28: 38667 Killed: 9               nohup java -jar "$PAYMENT_JAR" ${PAYMENT_ARGS:-} >> "$1" 2>&1
+[11:50:43] payment-api restarted
+Streams가 걸러낸 중복 500건
+원본 2026-10-07 35488건 1,492,865,400원
+diffSum 0원, 불일치 가맹점 0곳 (과다 0곳, 과소 0곳)
+{"events":59512,"late":0}
+[11:57:12] 브로커 3대 정지 (150s)
+{"events":113,"late":0}
+[11:59:48] 브로커 재시작, outbox 남은 행 0
+payment-api 전송 시간 초과 로그 28줄
+원본 2026-10-07 35460건 1,484,995,500원
+diffSum -1,088,000원, 불일치 가맹점 16곳 (과다 1곳, 과소 15곳)
+{"events":59434,"late":0}
+[12:04:18] 브로커 3대 정지 (150s)
+{"events":108,"late":0}
+[12:06:55] 브로커 재시작, outbox 남은 행 45356
+payment-api 전송 시간 초과 로그 28줄
+원본 2026-10-07 35470건 1,501,417,400원
+diffSum 0원, 불일치 가맹점 0곳 (과다 0곳, 과소 0곳)

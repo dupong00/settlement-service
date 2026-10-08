@@ -1,0 +1,935 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.0)
+
+2026-10-08T11:55:52.307+09:00  INFO 41247 --- [payment-api] [           main] c.example.payment.PaymentApiApplication  : Starting PaymentApiApplication v0.0.1-SNAPSHOT using Java 25.0.4 with PID 41247 (/Users/user/Desktop/projects/settlement-service/payment-api/build/libs/payment-api-0.0.1-SNAPSHOT.jar started by user in /Users/user/Desktop/projects/settlement-service)
+2026-10-08T11:55:52.309+09:00  INFO 41247 --- [payment-api] [           main] c.example.payment.PaymentApiApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-10-08T11:55:52.642+09:00  INFO 41247 --- [payment-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-10-08T11:55:52.664+09:00  INFO 41247 --- [payment-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 18 ms. Found 1 JPA repository interface.
+2026-10-08T11:55:52.897+09:00  INFO 41247 --- [payment-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-10-08T11:55:52.905+09:00  INFO 41247 --- [payment-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-10-08T11:55:52.905+09:00  INFO 41247 --- [payment-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.22]
+2026-10-08T11:55:52.916+09:00  INFO 41247 --- [payment-api] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 576 ms
+2026-10-08T11:55:53.050+09:00  INFO 41247 --- [payment-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-08T11:55:53.214+09:00  INFO 41247 --- [payment-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@24a4e2c5
+2026-10-08T11:55:53.215+09:00  INFO 41247 --- [payment-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-08T11:55:53.233+09:00  INFO 41247 --- [payment-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:23306/payment?rewriteBatchedStatements=true (MySQL 8.4)
+2026-10-08T11:55:53.283+09:00  INFO 41247 --- [payment-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.016s)
+2026-10-08T11:55:53.296+09:00  INFO 41247 --- [payment-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `payment`: 2
+2026-10-08T11:55:53.298+09:00  INFO 41247 --- [payment-api] [           main] o.f.core.internal.command.DbMigrate      : Schema `payment` is up to date. No migration necessary.
+2026-10-08T11:55:53.348+09:00  INFO 41247 --- [payment-api] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-10-08T11:55:53.367+09:00  INFO 41247 --- [payment-api] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.1.Final
+2026-10-08T11:55:53.536+09:00  INFO 41247 --- [payment-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-10-08T11:55:53.569+09:00  INFO 41247 --- [payment-api] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:23306/payment?rewriteBatchedStatements=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: payment/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-10-08T11:55:53.845+09:00  INFO 41247 --- [payment-api] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-10-08T11:55:53.846+09:00  INFO 41247 --- [payment-api] [           main] org.hibernate.orm.jdbc.batch             : HHH100501: Automatic JDBC statement batching enabled (maximum batch size 500)
+2026-10-08T11:55:53.862+09:00  INFO 41247 --- [payment-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-10-08T11:55:53.908+09:00  INFO 41247 --- [payment-api] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-10-08T11:55:54.195+09:00  INFO 41247 --- [payment-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-10-08T11:55:54.201+09:00  INFO 41247 --- [payment-api] [           main] c.example.payment.PaymentApiApplication  : Started PaymentApiApplication in 2.092 seconds (process running for 2.322)
+2026-10-08T11:55:54.953+09:00  INFO 41247 --- [payment-api] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-10-08T11:55:54.953+09:00  INFO 41247 --- [payment-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-10-08T11:55:54.954+09:00  INFO 41247 --- [payment-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-10-08T11:56:02.292+09:00  INFO 41247 --- [payment-api] [nio-8080-exec-3] c.e.p.service.PaymentGenerateService     : 결제 이벤트 생성 mode=DIRECT events=59512 late=0 base=2026-10-07T14:57Z
+2026-10-08T11:56:02.293+09:00  INFO 41247 --- [payment-api] [pool-2-thread-1] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [localhost:19092, localhost:29092, localhost:39092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = payment-api-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2026-10-08T11:56:02.303+09:00  INFO 41247 --- [payment-api] [pool-2-thread-1] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-10-08T11:56:02.331+09:00  INFO 41247 --- [payment-api] [pool-2-thread-1] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=payment-api-producer-1] Instantiated an idempotent producer.
+2026-10-08T11:56:02.342+09:00  INFO 41247 --- [payment-api] [pool-2-thread-1] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-10-08T11:56:02.342+09:00  INFO 41247 --- [payment-api] [pool-2-thread-1] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-10-08T11:56:02.342+09:00  INFO 41247 --- [payment-api] [pool-2-thread-1] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1791428162341
+2026-10-08T11:56:02.425+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Cluster ID: 9pQ2xVt7RkGd3sWmLc5yAa
+2026-10-08T11:56:02.426+09:00  INFO 41247 --- [payment-api] [-api-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-api-producer-1] ProducerId set to 2032 with epoch 0
+2026-10-08T11:57:12.552+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11227 on topic-partition payment-events-4, retrying (2147483646 attempts left). Error: NOT_LEADER_OR_FOLLOWER
+2026-10-08T11:57:12.553+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Received invalid metadata error in produce request on partition payment-events-4 due to org.apache.kafka.common.errors.NotLeaderOrFollowerException: For requests intended only for the leader, this error indicates that the broker is not the current leader. For requests intended for any replica, this error indicates that the broker is not a replica of the topic partition. Going to request metadata update now
+2026-10-08T11:57:12.558+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11228 on topic-partition payment-events-0, retrying (2147483646 attempts left). Error: NOT_LEADER_OR_FOLLOWER
+2026-10-08T11:57:12.558+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Received invalid metadata error in produce request on partition payment-events-0 due to org.apache.kafka.common.errors.NotLeaderOrFollowerException: For requests intended only for the leader, this error indicates that the broker is not the current leader. For requests intended for any replica, this error indicates that the broker is not a replica of the topic partition. Going to request metadata update now
+2026-10-08T11:57:12.563+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11230 on topic-partition payment-events-1, retrying (2147483646 attempts left). Error: NOT_LEADER_OR_FOLLOWER
+2026-10-08T11:57:12.563+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Received invalid metadata error in produce request on partition payment-events-1 due to org.apache.kafka.common.errors.NotLeaderOrFollowerException: For requests intended only for the leader, this error indicates that the broker is not the current leader. For requests intended for any replica, this error indicates that the broker is not a replica of the topic partition. Going to request metadata update now
+2026-10-08T11:57:12.629+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:12.632+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node 1 disconnected.
+2026-10-08T11:57:12.632+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node 2 disconnected.
+2026-10-08T11:57:12.632+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node 3 disconnected.
+2026-10-08T11:57:12.632+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:12.666+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:12.668+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:12.668+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Cancelled in-flight API_VERSIONS request with correlation id 11231 due to node -2 being disconnected (elapsed time since creation: 1ms, elapsed time since send: 1ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-08T11:57:12.669+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:12.780+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:12.780+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Cancelled in-flight API_VERSIONS request with correlation id 11232 due to node -1 being disconnected (elapsed time since creation: 0ms, elapsed time since send: 0ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-08T11:57:12.780+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:12.781+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:12.781+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Cancelled in-flight API_VERSIONS request with correlation id 11233 due to node -3 being disconnected (elapsed time since creation: 1ms, elapsed time since send: 1ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-08T11:57:12.781+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:12.781+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:12.781+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Cancelled in-flight API_VERSIONS request with correlation id 11234 due to node -2 being disconnected (elapsed time since creation: 0ms, elapsed time since send: 0ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-08T11:57:12.781+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:13.014+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:13.014+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Cancelled in-flight API_VERSIONS request with correlation id 11235 due to node -1 being disconnected (elapsed time since creation: 1ms, elapsed time since send: 1ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-08T11:57:13.014+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:13.494+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:13.494+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Cancelled in-flight API_VERSIONS request with correlation id 11236 due to node -3 being disconnected (elapsed time since creation: 1ms, elapsed time since send: 1ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-08T11:57:13.494+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:14.347+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:14.348+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:14.348+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:14.349+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:14.349+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:14.349+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:15.352+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:15.353+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Cancelled in-flight API_VERSIONS request with correlation id 11237 due to node -3 being disconnected (elapsed time since creation: 1ms, elapsed time since send: 1ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-08T11:57:15.353+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:16.355+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:16.355+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:16.355+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:17.358+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:17.358+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:17.358+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:18.363+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:18.363+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Cancelled in-flight API_VERSIONS request with correlation id 11238 due to node -3 being disconnected (elapsed time since creation: 3ms, elapsed time since send: 3ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-08T11:57:18.363+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:18.560+09:00  INFO 41247 --- [payment-api] [nio-8080-exec-5] c.e.p.service.PaymentGenerateService     : 결제 이벤트 생성 mode=DIRECT events=113 late=0 base=2026-10-07T14:58Z
+2026-10-08T11:57:19.365+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:19.365+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:19.365+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:20.367+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:20.367+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:20.367+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:21.370+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:21.370+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:21.370+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:22.365+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:22.365+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:22.365+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:22.372+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:22.372+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:22.372+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:23.363+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:23.363+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:23.363+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:24.269+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:24.269+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:24.269+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:24.364+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:24.372+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:24.376+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:25.366+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:25.366+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:25.366+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:26.369+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:26.369+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:26.369+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:27.368+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:27.369+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:27.369+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:28.369+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:28.369+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:28.369+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:29.372+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:29.372+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:29.372+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:30.373+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:30.373+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:30.374+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:31.257+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:31.257+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:31.257+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:32.247+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:32.248+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:32.248+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:33.249+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:33.250+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:33.250+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:34.251+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:34.252+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:34.252+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:35.252+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:35.252+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:35.252+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:36.254+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:36.255+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:36.255+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:37.256+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:37.256+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:37.256+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:38.258+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:38.259+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:38.259+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:39.124+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:39.124+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:39.125+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:40.126+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:40.127+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:40.127+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:41.128+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:41.128+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:41.128+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:42.130+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:42.131+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:42.131+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:42.997+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:42.997+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:42.997+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:43.131+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:43.132+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:43.132+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:44.133+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:44.133+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:44.133+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:45.073+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:45.073+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:45.073+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:45.135+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:45.135+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:45.135+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:46.137+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:46.137+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:46.138+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:47.139+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:47.139+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:47.139+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:48.140+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:48.140+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:48.140+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:49.142+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:49.142+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:49.143+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:50.144+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:50.145+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:50.145+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:51.146+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:51.146+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:51.146+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:52.126+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:52.127+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:52.127+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:52.147+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:52.147+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:52.148+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:53.149+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:53.149+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:53.149+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:54.119+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:54.119+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:54.119+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:54.120+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:54.120+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:54.120+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:54.121+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:54.121+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:54.121+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:54.150+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.202+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.254+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.306+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.357+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.409+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.461+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.512+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.564+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.615+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.667+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.719+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.771+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.823+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.874+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.926+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:54.978+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:57:55.030+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:55.031+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:55.031+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:55.906+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:55.906+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:55.906+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:56.032+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:56.032+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:56.032+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:57:57.035+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:57:57.035+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:57:57.035+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:57:58.037+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:57:58.038+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:57:58.038+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:57:59.039+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:57:59.039+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:57:59.039+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:00.041+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:00.041+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:00.042+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:00.997+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:00.997+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:00.997+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:01.042+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:01.042+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:01.042+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:02.044+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:02.045+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:02.045+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:03.046+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:03.046+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:03.046+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:04.048+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:04.048+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:04.049+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:05.050+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:05.050+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:05.050+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:05.993+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:05.993+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:05.993+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:06.003+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:06.003+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:06.003+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:06.004+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:58:06.055+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:06.055+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:06.055+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:07.057+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:07.057+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:07.057+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:08.059+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:08.059+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:08.060+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:09.061+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:09.061+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:09.061+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:10.062+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:10.062+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:10.062+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:11.064+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:11.065+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:11.065+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:12.066+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:12.067+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:12.067+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:12.677+09:00 ERROR 41247 --- [payment-api] [pool-2-thread-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='b0a0c96c-dc67-465d-8ff4-c1d67767ebac' and payload='{"eventId":"062febe8-8918-4ff2-b48b-99ee8166b819","paymentId":"b0a0c96c-dc67-465d-8ff4-c1d67767ebac"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Topic payment-events not present in metadata after 60000 ms.
+
+2026-10-08T11:58:13.069+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:13.069+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:13.069+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:14.071+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:14.072+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:14.072+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:15.073+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:15.073+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:15.073+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:16.074+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:16.074+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:16.074+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:17.076+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:17.076+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:17.077+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:18.078+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:18.078+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:18.079+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:19.080+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:19.080+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:19.080+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:20.081+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:20.081+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:20.081+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:21.083+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:21.083+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:21.083+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:22.080+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:22.081+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:22.081+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:23.081+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:23.081+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:23.081+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:24.082+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:24.083+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:24.083+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:25.084+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:25.084+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:25.084+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:26.086+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:26.087+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:26.087+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:27.088+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:27.088+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:27.088+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:28.089+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:28.089+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:28.089+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:29.089+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:29.090+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:29.090+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:30.090+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:30.091+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:30.091+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:31.091+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:31.091+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:31.091+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:32.092+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:32.092+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:32.093+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:33.093+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:33.094+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:33.094+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:34.095+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:34.095+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:34.095+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:35.097+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:35.098+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:35.098+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:36.099+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:36.099+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:36.099+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:37.100+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:37.100+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:37.100+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:38.103+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:38.103+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:38.103+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:39.090+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:39.091+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:39.091+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:40.013+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:40.014+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:40.014+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:40.996+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:40.996+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:40.997+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:41.014+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:41.015+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:41.015+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:42.015+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:42.016+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:42.016+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:43.017+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:43.017+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:43.017+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:44.019+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:44.019+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:44.019+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:45.021+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:45.022+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:45.022+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:46.022+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:46.022+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:46.022+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:47.024+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:47.025+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:47.025+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:48.025+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:48.025+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:48.026+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:49.028+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:49.029+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:49.029+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:50.032+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:50.032+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:50.032+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:51.037+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:51.037+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:51.037+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:52.041+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:52.042+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:52.042+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:53.045+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:53.045+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:53.045+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:54.049+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:54.049+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:54.049+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:55.053+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:55.053+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:55.053+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:56.019+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:56.019+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:56.019+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:56.942+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:56.943+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:56.943+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:56.943+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:56.943+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:56.943+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:57.946+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:57.946+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:57.946+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:58:58.931+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:58:58.931+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:58:58.931+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:58:58.948+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:58:58.948+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:58:58.948+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:58:59.951+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:58:59.951+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:58:59.951+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:00.955+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:00.955+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:00.955+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:01.958+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:01.958+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:01.958+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:02.941+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:02.941+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:02.941+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:03.943+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:03.943+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:03.943+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:04.834+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:04.834+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:04.834+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:04.834+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:04.835+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:04.835+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:05.836+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:05.836+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:05.836+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:06.837+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:06.838+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:06.838+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:07.839+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:07.839+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:07.839+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:08.842+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:08.842+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:08.842+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:09.844+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:09.844+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:09.844+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:10.809+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:10.809+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:10.809+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:10.844+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:10.844+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:10.844+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:11.846+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:11.846+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:11.846+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:12.545+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='ebf74d1d-d237-4bfc-9bd1-6e4de9de98f5' and payload='{"eventId":"29bd4567-f45a-4f4d-9291-240f4be98b76","paymentId":"ebf74d1d-d237-4bfc-9bd1-6e4de9de98f5"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 1 record(s) for payment-events-4:120001 ms has passed since batch creation
+
+2026-10-08T11:59:12.552+09:00  INFO 41247 --- [payment-api] [-api-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-api-producer-1] No inflight batches remaining for payment-events-4, last ack'd sequence for partition is 2323, next sequence is 2325. Going to bump epoch and reset sequence numbers.
+2026-10-08T11:59:12.552+09:00  INFO 41247 --- [payment-api] [-api-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-api-producer-1] ProducerId set to 2032 with epoch 1
+2026-10-08T11:59:12.552+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='9431b44a-8842-420a-b49a-c35e7e90177c' and payload='{"eventId":"9474508c-6acb-439f-a043-534ee921a593","paymentId":"9431b44a-8842-420a-b49a-c35e7e90177c"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 1 record(s) for payment-events-0:120006 ms has passed since batch creation
+
+2026-10-08T11:59:12.553+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='6be96e0d-390e-4edf-b93b-3a9e33c7fa56' and payload='{"eventId":"c7d16910-e73f-4807-9e3e-0680e616d63e","paymentId":"6be96e0d-390e-4edf-b93b-3a9e33c7fa56"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 1 record(s) for payment-events-1:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.557+09:00  INFO 41247 --- [payment-api] [-api-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-api-producer-1] No inflight batches remaining for payment-events-1, last ack'd sequence for partition is 2383, next sequence is 2385. Going to bump epoch and reset sequence numbers.
+2026-10-08T11:59:12.557+09:00  INFO 41247 --- [payment-api] [-api-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-api-producer-1] No inflight batches remaining for payment-events-0, last ack'd sequence for partition is 2281, next sequence is 2283. Going to bump epoch and reset sequence numbers.
+2026-10-08T11:59:12.557+09:00  INFO 41247 --- [payment-api] [-api-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=payment-api-producer-1] ProducerId set to 2032 with epoch 2
+2026-10-08T11:59:12.558+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='0f666fb4-66b6-4272-917d-148bef6fac7a' and payload='{"eventId":"6403d8e2-9968-40e6-8fb9-fc0d290768a1","paymentId":"0f666fb4-66b6-4272-917d-148bef6fac7a"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 6 record(s) for payment-events-3:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.558+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='e5e37feb-c21b-4341-b1ce-a7bced4a0ad8' and payload='{"eventId":"7d98185c-f7fa-442c-b2cd-4713da18abaf","paymentId":"e5e37feb-c21b-4341-b1ce-a7bced4a0ad8"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 6 record(s) for payment-events-3:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.558+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='9c813f2d-9725-47b2-a89f-a3223cb7902c' and payload='{"eventId":"fec64442-52ba-4b82-845b-d5e2439cc32b","paymentId":"9c813f2d-9725-47b2-a89f-a3223cb7902c"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 6 record(s) for payment-events-3:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.558+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='e3a72636-b369-456c-afdd-c69c85a314cf' and payload='{"eventId":"06540a48-cb07-4de8-9ca7-ec302afe4a5a","paymentId":"e3a72636-b369-456c-afdd-c69c85a314cf"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 6 record(s) for payment-events-3:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.558+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='59ec55b6-01e8-4cdb-bca4-330ba1ea4691' and payload='{"eventId":"58ee84b2-6800-4477-84db-a332fecd9b0f","paymentId":"59ec55b6-01e8-4cdb-bca4-330ba1ea4691"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 6 record(s) for payment-events-3:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.558+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='981fb7c1-f814-4ce2-bb66-b5c1d5fc1f83' and payload='{"eventId":"7be38136-53c1-4155-8385-378bb713835f","paymentId":"981fb7c1-f814-4ce2-bb66-b5c1d5fc1f83"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 6 record(s) for payment-events-3:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.562+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='cc8586f1-4e32-42fb-9b59-1f5eab3e702a' and payload='{"eventId":"f25188e0-51b6-4480-aec8-1650b0ad0378","paymentId":"cc8586f1-4e32-42fb-9b59-1f5eab3e702a"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 4 record(s) for payment-events-1:120000 ms has passed since batch creation
+
+2026-10-08T11:59:12.562+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='c1c921a4-7889-4da5-a1c9-9beea4023968' and payload='{"eventId":"66ad6411-12df-4358-8dfe-9429f1328e9d","paymentId":"c1c921a4-7889-4da5-a1c9-9beea4023968"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 4 record(s) for payment-events-1:120000 ms has passed since batch creation
+
+2026-10-08T11:59:12.562+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='7aa7e8ce-848f-4cb7-b417-10516fafc2f3' and payload='{"eventId":"809d7542-b265-46aa-ac9f-3ed74977bda7","paymentId":"7aa7e8ce-848f-4cb7-b417-10516fafc2f3"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 4 record(s) for payment-events-1:120000 ms has passed since batch creation
+
+2026-10-08T11:59:12.562+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='550edffd-ded4-406f-91f7-15a413c51b4b' and payload='{"eventId":"60bf27d4-2fb7-47fd-964b-7c32aaf2923d","paymentId":"550edffd-ded4-406f-91f7-15a413c51b4b"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 4 record(s) for payment-events-1:120000 ms has passed since batch creation
+
+2026-10-08T11:59:12.572+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='bcda8808-be8c-4538-8507-501d8284b6ee' and payload='{"eventId":"832f45f5-92fe-4d5b-88de-a74f61c071b5","paymentId":"bcda8808-be8c-4538-8507-501d8284b6ee"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 5 record(s) for payment-events-4:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.572+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='4cfd93f4-1979-423e-934a-28833ca76e29' and payload='{"eventId":"e7de7072-e7d2-496b-b50f-4aaec47d90ea","paymentId":"4cfd93f4-1979-423e-934a-28833ca76e29"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 5 record(s) for payment-events-4:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.572+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='1c56fa70-2307-42ab-b58f-5778353844ce' and payload='{"eventId":"5491e750-9e98-4dd0-98ef-b4f435c8b70e","paymentId":"1c56fa70-2307-42ab-b58f-5778353844ce"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 5 record(s) for payment-events-4:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.572+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='cfd4bc5b-92bb-4b55-ad4e-18ed5fe633bf' and payload='{"eventId":"becd77f4-db26-44e5-a8ba-382977982c6a","paymentId":"cfd4bc5b-92bb-4b55-ad4e-18ed5fe633bf"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 5 record(s) for payment-events-4:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.573+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='667d0b97-618b-4e8c-b3f8-36bddad187b9' and payload='{"eventId":"0d250e5f-cc18-42f9-ab9a-225b34067d82","paymentId":"667d0b97-618b-4e8c-b3f8-36bddad187b9"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 5 record(s) for payment-events-4:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.582+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='745e0486-7365-4889-9f11-8b80701a0b12' and payload='{"eventId":"c174e7aa-6887-4556-a9e4-6d7243ecf781","paymentId":"745e0486-7365-4889-9f11-8b80701a0b12"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 2 record(s) for payment-events-2:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.582+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='076f4b62-47e8-4152-ac44-b3533a31b754' and payload='{"eventId":"d613601a-ef7c-4a8d-a995-05ecbdd0603a","paymentId":"076f4b62-47e8-4152-ac44-b3533a31b754"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 2 record(s) for payment-events-2:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.585+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='80d93d47-cbf6-4501-821b-e3166c5f7024' and payload='{"eventId":"3ec4d731-cc07-4f7f-b097-f98f594da795","paymentId":"80d93d47-cbf6-4501-821b-e3166c5f7024"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 5 record(s) for payment-events-0:120000 ms has passed since batch creation
+
+2026-10-08T11:59:12.586+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='62a87e26-1032-4828-b6f9-0d1189db95b6' and payload='{"eventId":"b2a99496-6cd9-4e87-96b9-3d30a4e579e2","paymentId":"62a87e26-1032-4828-b6f9-0d1189db95b6"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 5 record(s) for payment-events-0:120000 ms has passed since batch creation
+
+2026-10-08T11:59:12.586+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='7b852b49-6974-4c7d-86e6-0ecb6917cf4f' and payload='{"eventId":"9f2734da-1e60-4be4-afde-6344543d5a32","paymentId":"7b852b49-6974-4c7d-86e6-0ecb6917cf4f"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 5 record(s) for payment-events-0:120000 ms has passed since batch creation
+
+2026-10-08T11:59:12.586+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='8a7b19e3-7978-491f-bbaa-55ad7072bb85' and payload='{"eventId":"27b5a00a-4c0f-4e2c-9138-e0cf73302c25","paymentId":"8a7b19e3-7978-491f-bbaa-55ad7072bb85"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 5 record(s) for payment-events-0:120000 ms has passed since batch creation
+
+2026-10-08T11:59:12.586+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='cfc593c0-956b-470f-af45-701ba7476292' and payload='{"eventId":"7bf543f9-7e42-4aab-bb88-da0d9a91eead","paymentId":"cfc593c0-956b-470f-af45-701ba7476292"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 5 record(s) for payment-events-0:120000 ms has passed since batch creation
+
+2026-10-08T11:59:12.608+09:00 ERROR 41247 --- [payment-api] [-api-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='f71f4e00-7b52-454e-861e-35cdc47e66e7' and payload='{"eventId":"153d9ff6-890b-4187-8d93-0aeca9adb9f3","paymentId":"f71f4e00-7b52-454e-861e-35cdc47e66e7"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 1 record(s) for payment-events-5:120002 ms has passed since batch creation
+
+2026-10-08T11:59:12.713+09:00 ERROR 41247 --- [payment-api] [pool-2-thread-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='759165d5-267b-4641-a304-c10c30cf8db8' and payload='{"eventId":"f1b212f0-bc63-4ed9-b507-e76ecc888581","paymentId":"759165d5-267b-4641-a304-c10c30cf8db8"...' to topic payment-events:
+
+org.apache.kafka.common.errors.TimeoutException: Topic payment-events not present in metadata after 60000 ms.
+
+2026-10-08T11:59:12.717+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:12.717+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:12.717+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:12.848+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:12.848+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:12.848+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:13.762+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:13.763+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:13.763+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:14.764+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:14.765+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:14.765+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:15.766+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:15.767+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:15.767+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:16.768+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:16.768+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:16.769+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:17.770+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:17.770+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:17.771+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:18.771+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:18.771+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:18.771+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:19.773+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:19.773+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:19.773+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:20.667+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:20.667+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:20.667+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:20.668+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:20.668+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:20.668+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:20.775+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:20.775+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:20.775+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:21.777+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:21.777+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:21.777+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:22.779+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:22.780+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:22.780+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:23.781+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:23.782+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:23.782+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:24.783+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:24.784+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:24.784+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:25.785+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:25.786+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:25.786+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:26.786+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:26.787+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:26.787+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:27.788+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:27.788+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:27.788+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:28.790+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:28.791+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:28.791+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:29.792+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:29.792+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:29.792+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:30.794+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:30.794+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:30.794+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:31.730+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:31.731+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:31.731+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:31.731+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:31.731+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:31.731+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:31.781+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Rebootstrapping with [localhost/127.0.0.1:19092, localhost/127.0.0.1:29092, localhost/127.0.0.1:39092]
+2026-10-08T11:59:31.832+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:31.832+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:31.832+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:32.833+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:32.834+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:32.834+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:33.834+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:33.834+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:33.834+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:34.836+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:34.839+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:34.839+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:35.838+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:35.838+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:35.838+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:36.839+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:36.840+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:36.840+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:37.825+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:37.825+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:37.825+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:37.841+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:37.841+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:37.841+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:38.843+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:38.843+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:38.843+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:39.845+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:39.847+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:39.847+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:40.847+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:40.847+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:40.847+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:41.849+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:41.849+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:41.849+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:42.851+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:42.851+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:42.851+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:43.853+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:43.853+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:43.853+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:44.856+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:44.856+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:44.856+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:45.858+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:45.858+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:45.859+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:46.860+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:46.860+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -1 (localhost/127.0.0.1:19092) could not be established. Node may not be available.
+2026-10-08T11:59:46.860+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:47.862+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:47.862+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -3 (localhost/127.0.0.1:39092) could not be established. Node may not be available.
+2026-10-08T11:59:47.862+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:48.864+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -2 disconnected.
+2026-10-08T11:59:48.864+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Connection to node -2 (localhost/127.0.0.1:29092) could not be established. Node may not be available.
+2026-10-08T11:59:48.864+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:29092 (id: -2 rack: null isFenced: false) disconnected
+2026-10-08T11:59:49.862+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -1 disconnected.
+2026-10-08T11:59:49.863+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Cancelled in-flight API_VERSIONS request with correlation id 11239 due to node -1 being disconnected (elapsed time since creation: 0ms, elapsed time since send: 0ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-08T11:59:49.863+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:19092 (id: -1 rack: null isFenced: false) disconnected
+2026-10-08T11:59:50.867+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Node -3 disconnected.
+2026-10-08T11:59:50.867+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Cancelled in-flight API_VERSIONS request with correlation id 11240 due to node -3 being disconnected (elapsed time since creation: 4ms, elapsed time since send: 4ms, throttle time: 0ms, request timeout: 30000ms)
+2026-10-08T11:59:50.867+09:00  WARN 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=payment-api-producer-1] Bootstrap broker localhost:39092 (id: -3 rack: null isFenced: false) disconnected
+2026-10-08T11:59:51.873+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Resetting the last seen epoch of partition payment-events-4 to 2 since the associated topicId changed from null to v2y7NmZbQ0qt6FBabQ8OTA
+2026-10-08T11:59:51.873+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Resetting the last seen epoch of partition payment-events-5 to 4 since the associated topicId changed from null to v2y7NmZbQ0qt6FBabQ8OTA
+2026-10-08T11:59:51.873+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Resetting the last seen epoch of partition payment-events-0 to 3 since the associated topicId changed from null to v2y7NmZbQ0qt6FBabQ8OTA
+2026-10-08T11:59:51.873+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Resetting the last seen epoch of partition payment-events-1 to 2 since the associated topicId changed from null to v2y7NmZbQ0qt6FBabQ8OTA
+2026-10-08T11:59:51.873+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Resetting the last seen epoch of partition payment-events-3 to 3 since the associated topicId changed from null to v2y7NmZbQ0qt6FBabQ8OTA
+2026-10-08T11:59:51.873+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Resetting the last seen epoch of partition payment-events-2 to 4 since the associated topicId changed from null to v2y7NmZbQ0qt6FBabQ8OTA
+2026-10-08T11:59:51.873+09:00  INFO 41247 --- [payment-api] [-api-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=payment-api-producer-1] Cluster ID: 9pQ2xVt7RkGd3sWmLc5yAa
+2026-10-08T11:59:51.959+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11244 on topic-partition payment-events-2, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.960+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11244 on topic-partition payment-events-1, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.960+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11244 on topic-partition payment-events-3, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.960+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11244 on topic-partition payment-events-0, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.960+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11244 on topic-partition payment-events-5, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.976+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11245 on topic-partition payment-events-2, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.977+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11245 on topic-partition payment-events-1, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.977+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11245 on topic-partition payment-events-3, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.977+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11245 on topic-partition payment-events-0, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.977+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11245 on topic-partition payment-events-5, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.986+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11246 on topic-partition payment-events-2, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.986+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11246 on topic-partition payment-events-1, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.987+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11246 on topic-partition payment-events-3, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.987+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11246 on topic-partition payment-events-0, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.987+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11246 on topic-partition payment-events-5, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.999+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11247 on topic-partition payment-events-2, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.999+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11247 on topic-partition payment-events-1, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.999+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11247 on topic-partition payment-events-3, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.999+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11247 on topic-partition payment-events-0, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:51.999+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11247 on topic-partition payment-events-5, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.009+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11248 on topic-partition payment-events-2, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.009+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11248 on topic-partition payment-events-1, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.009+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11248 on topic-partition payment-events-3, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.009+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11248 on topic-partition payment-events-0, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.009+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11248 on topic-partition payment-events-5, retrying (2147483646 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.064+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11258 on topic-partition payment-events-0, retrying (2147483645 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.069+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11259 on topic-partition payment-events-5, retrying (2147483645 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.076+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11260 on topic-partition payment-events-1, retrying (2147483645 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.076+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11260 on topic-partition payment-events-2, retrying (2147483645 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.076+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11260 on topic-partition payment-events-3, retrying (2147483645 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.243+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11326 on topic-partition payment-events-5, retrying (2147483644 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.243+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11327 on topic-partition payment-events-2, retrying (2147483644 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.244+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11328 on topic-partition payment-events-3, retrying (2147483644 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.244+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11329 on topic-partition payment-events-0, retrying (2147483644 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T11:59:52.259+09:00  WARN 41247 --- [payment-api] [-api-producer-1] o.a.k.clients.producer.internals.Sender  : [Producer clientId=payment-api-producer-1] Got error produce response with correlation id 11330 on topic-partition payment-events-1, retrying (2147483644 attempts left). Error: NOT_ENOUGH_REPLICAS
+2026-10-08T12:02:44.879+09:00  INFO 41247 --- [payment-api] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-10-08T12:02:44.881+09:00  INFO 41247 --- [payment-api] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-10-08T12:02:44.882+09:00  INFO 41247 --- [payment-api] [ionShutdownHook] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=payment-api-producer-1] Closing the Kafka producer with timeoutMillis = 30000 ms.
+2026-10-08T12:02:44.884+09:00  INFO 41247 --- [payment-api] [ionShutdownHook] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-10-08T12:02:44.884+09:00  INFO 41247 --- [payment-api] [ionShutdownHook] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-10-08T12:02:44.884+09:00  INFO 41247 --- [payment-api] [ionShutdownHook] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-10-08T12:02:44.884+09:00  INFO 41247 --- [payment-api] [ionShutdownHook] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-10-08T12:02:44.884+09:00  INFO 41247 --- [payment-api] [ionShutdownHook] o.a.kafka.common.utils.AppInfoParser     : App info kafka.producer for payment-api-producer-1 unregistered
+2026-10-08T12:02:44.885+09:00  INFO 41247 --- [payment-api] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-10-08T12:02:44.886+09:00  INFO 41247 --- [payment-api] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-10-08T12:02:44.887+09:00  INFO 41247 --- [payment-api] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

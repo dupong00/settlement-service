@@ -1,0 +1,373 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.0)
+
+2026-10-08T02:57:40.176+09:00  INFO 83627 --- [settlement-api] [           main] c.e.s.api.SettlementApiApplication       : Starting SettlementApiApplication v0.0.1-SNAPSHOT using Java 25.0.4 with PID 83627 (/Users/user/Desktop/projects/settlement-service/settlement-api/build/libs/settlement-api-0.0.1-SNAPSHOT.jar started by user in /Users/user/Desktop/projects/settlement-service)
+2026-10-08T02:57:40.178+09:00  INFO 83627 --- [settlement-api] [           main] c.e.s.api.SettlementApiApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-10-08T02:57:40.491+09:00  INFO 83627 --- [settlement-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-10-08T02:57:40.516+09:00  INFO 83627 --- [settlement-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 22 ms. Found 3 JPA repository interfaces.
+2026-10-08T02:57:40.722+09:00  INFO 83627 --- [settlement-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8082 (http)
+2026-10-08T02:57:40.728+09:00  INFO 83627 --- [settlement-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-10-08T02:57:40.728+09:00  INFO 83627 --- [settlement-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.22]
+2026-10-08T02:57:40.743+09:00  INFO 83627 --- [settlement-api] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 539 ms
+2026-10-08T02:57:40.869+09:00  INFO 83627 --- [settlement-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-08T02:57:41.016+09:00  INFO 83627 --- [settlement-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@226d5af0
+2026-10-08T02:57:41.017+09:00  INFO 83627 --- [settlement-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-08T02:57:41.028+09:00  INFO 83627 --- [settlement-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:23306/settlement (MySQL 8.4)
+2026-10-08T02:57:41.073+09:00  INFO 83627 --- [settlement-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.013s)
+2026-10-08T02:57:41.083+09:00  INFO 83627 --- [settlement-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `settlement`: 1
+2026-10-08T02:57:41.085+09:00  INFO 83627 --- [settlement-api] [           main] o.f.core.internal.command.DbMigrate      : Schema `settlement` is up to date. No migration necessary.
+2026-10-08T02:57:41.123+09:00  INFO 83627 --- [settlement-api] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-10-08T02:57:41.150+09:00  INFO 83627 --- [settlement-api] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.1.Final
+2026-10-08T02:57:41.328+09:00  INFO 83627 --- [settlement-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-10-08T02:57:41.361+09:00  INFO 83627 --- [settlement-api] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:23306/settlement]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.4.11
+	Default catalog/schema: settlement/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-10-08T02:57:41.642+09:00  INFO 83627 --- [settlement-api] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-10-08T02:57:41.658+09:00  INFO 83627 --- [settlement-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-10-08T02:57:41.686+09:00  INFO 83627 --- [settlement-api] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-10-08T02:57:41.976+09:00  INFO 83627 --- [settlement-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8082 (http) with context path '/'
+2026-10-08T02:57:41.988+09:00  INFO 83627 --- [settlement-api] [           main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:19092, localhost:29092, localhost:39092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-settlement-ledger-1
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = settlement-ledger
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_committed
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-10-08T02:57:41.998+09:00  INFO 83627 --- [settlement-api] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-10-08T02:57:42.049+09:00  INFO 83627 --- [settlement-api] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-10-08T02:57:42.049+09:00  INFO 83627 --- [settlement-api] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-10-08T02:57:42.049+09:00  INFO 83627 --- [settlement-api] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1791395862049
+2026-10-08T02:57:42.050+09:00  INFO 83627 --- [settlement-api] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Subscribed to topic(s): settlement-closed
+2026-10-08T02:57:42.053+09:00  INFO 83627 --- [settlement-api] [           main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:19092, localhost:29092, localhost:39092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-settlement-adjustment-2
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = settlement-adjustment
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_committed
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-10-08T02:57:42.054+09:00  INFO 83627 --- [settlement-api] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-10-08T02:57:42.057+09:00  INFO 83627 --- [settlement-api] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-10-08T02:57:42.057+09:00  INFO 83627 --- [settlement-api] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-10-08T02:57:42.057+09:00  INFO 83627 --- [settlement-api] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1791395862057
+2026-10-08T02:57:42.057+09:00  INFO 83627 --- [settlement-api] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Subscribed to topic(s): late-events
+2026-10-08T02:57:42.060+09:00  INFO 83627 --- [settlement-api] [           main] c.e.s.api.SettlementApiApplication       : Started SettlementApiApplication in 2.093 seconds (process running for 2.315)
+2026-10-08T02:57:42.144+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Cluster ID: 9pQ2xVt7RkGd3sWmLc5yAa
+2026-10-08T02:57:42.144+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Cluster ID: 9pQ2xVt7RkGd3sWmLc5yAa
+2026-10-08T02:57:42.145+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-08T02:57:42.145+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Discovered group coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false)
+2026-10-08T02:57:42.146+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] (Re-)joining group
+2026-10-08T02:57:42.146+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] (Re-)joining group
+2026-10-08T02:57:42.151+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Request joining group due to: need to re-join with the given member-id: consumer-settlement-adjustment-2-414d395a-12b7-40ea-b7d3-cf44e9b2619d
+2026-10-08T02:57:42.151+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Request joining group due to: need to re-join with the given member-id: consumer-settlement-ledger-1-31a4c13f-63da-484b-b7b2-1dd660b5d2a7
+2026-10-08T02:57:42.151+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] (Re-)joining group
+2026-10-08T02:57:42.151+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] (Re-)joining group
+2026-10-08T02:57:42.864+09:00  INFO 83627 --- [settlement-api] [nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-10-08T02:57:42.864+09:00  INFO 83627 --- [settlement-api] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-10-08T02:57:42.865+09:00  INFO 83627 --- [settlement-api] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-10-08T02:57:45.158+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Successfully joined group with generation Generation{generationId=13, memberId='consumer-settlement-adjustment-2-414d395a-12b7-40ea-b7d3-cf44e9b2619d', protocol='range'}
+2026-10-08T02:57:45.158+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Successfully joined group with generation Generation{generationId=13, memberId='consumer-settlement-ledger-1-31a4c13f-63da-484b-b7b2-1dd660b5d2a7', protocol='range'}
+2026-10-08T02:57:45.167+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Finished assignment for group at generation 13: {consumer-settlement-adjustment-2-414d395a-12b7-40ea-b7d3-cf44e9b2619d=Assignment(partitions=[late-events-0, late-events-1, late-events-2, late-events-3, late-events-4, late-events-5])}
+2026-10-08T02:57:45.167+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Finished assignment for group at generation 13: {consumer-settlement-ledger-1-31a4c13f-63da-484b-b7b2-1dd660b5d2a7=Assignment(partitions=[settlement-closed-0, settlement-closed-1, settlement-closed-2, settlement-closed-3, settlement-closed-4, settlement-closed-5])}
+2026-10-08T02:57:45.181+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Successfully synced group in generation Generation{generationId=13, memberId='consumer-settlement-ledger-1-31a4c13f-63da-484b-b7b2-1dd660b5d2a7', protocol='range'}
+2026-10-08T02:57:45.181+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Successfully synced group in generation Generation{generationId=13, memberId='consumer-settlement-adjustment-2-414d395a-12b7-40ea-b7d3-cf44e9b2619d', protocol='range'}
+2026-10-08T02:57:45.182+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Notifying assignor about the new Assignment(partitions=[settlement-closed-0, settlement-closed-1, settlement-closed-2, settlement-closed-3, settlement-closed-4, settlement-closed-5])
+2026-10-08T02:57:45.182+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Notifying assignor about the new Assignment(partitions=[late-events-0, late-events-1, late-events-2, late-events-3, late-events-4, late-events-5])
+2026-10-08T02:57:45.183+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Adding newly assigned partitions: [late-events-0, late-events-1, late-events-2, late-events-3, late-events-4, late-events-5]
+2026-10-08T02:57:45.183+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Adding newly assigned partitions: [settlement-closed-0, settlement-closed-1, settlement-closed-2, settlement-closed-3, settlement-closed-4, settlement-closed-5]
+2026-10-08T02:57:45.190+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Found no committed offset for partition settlement-closed-2
+2026-10-08T02:57:45.190+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Found no committed offset for partition late-events-5
+2026-10-08T02:57:45.190+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Found no committed offset for partition settlement-closed-3
+2026-10-08T02:57:45.190+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Found no committed offset for partition late-events-4
+2026-10-08T02:57:45.190+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Found no committed offset for partition settlement-closed-4
+2026-10-08T02:57:45.190+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Found no committed offset for partition late-events-3
+2026-10-08T02:57:45.190+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Found no committed offset for partition settlement-closed-5
+2026-10-08T02:57:45.190+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Found no committed offset for partition late-events-2
+2026-10-08T02:57:45.190+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Found no committed offset for partition settlement-closed-0
+2026-10-08T02:57:45.190+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Found no committed offset for partition late-events-1
+2026-10-08T02:57:45.190+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Found no committed offset for partition settlement-closed-1
+2026-10-08T02:57:45.190+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Found no committed offset for partition late-events-0
+2026-10-08T02:57:45.202+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting offset for partition late-events-3 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T02:57:45.202+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting offset for partition settlement-closed-4 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T02:57:45.203+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting offset for partition settlement-closed-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T02:57:45.203+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting offset for partition late-events-2 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:29092 (id: 2 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T02:57:45.203+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting offset for partition settlement-closed-5 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T02:57:45.203+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting offset for partition late-events-5 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T02:57:45.203+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting offset for partition settlement-closed-1 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T02:57:45.203+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting offset for partition late-events-1 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T02:57:45.203+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting offset for partition settlement-closed-2 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T02:57:45.203+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting offset for partition settlement-closed-3 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:19092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T02:57:45.204+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting offset for partition late-events-4 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T02:57:45.204+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting offset for partition late-events-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:39092 (id: 3 rack: null isFenced: false)], epoch=0}}.
+2026-10-08T02:57:45.204+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : settlement-ledger: partitions assigned: [settlement-closed-0, settlement-closed-1, settlement-closed-2, settlement-closed-3, settlement-closed-4, settlement-closed-5]
+2026-10-08T02:57:45.204+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : settlement-adjustment: partitions assigned: [late-events-0, late-events-1, late-events-2, late-events-3, late-events-4, late-events-5]
+2026-10-08T03:04:06.373+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Revoke previously assigned partitions [late-events-0, late-events-1, late-events-2, late-events-3, late-events-4, late-events-5]
+2026-10-08T03:04:06.373+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Revoke previously assigned partitions [settlement-closed-0, settlement-closed-1, settlement-closed-2, settlement-closed-3, settlement-closed-4, settlement-closed-5]
+2026-10-08T03:04:06.375+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : settlement-ledger: partitions revoked: [settlement-closed-0, settlement-closed-1, settlement-closed-2, settlement-closed-3, settlement-closed-4, settlement-closed-5]
+2026-10-08T03:04:06.375+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : settlement-adjustment: partitions revoked: [late-events-0, late-events-1, late-events-2, late-events-3, late-events-4, late-events-5]
+2026-10-08T03:04:06.377+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Member consumer-settlement-ledger-1-31a4c13f-63da-484b-b7b2-1dd660b5d2a7 sending LeaveGroup request to coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) due to the consumer unsubscribed from all topics
+2026-10-08T03:04:06.377+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Member consumer-settlement-adjustment-2-414d395a-12b7-40ea-b7d3-cf44e9b2619d sending LeaveGroup request to coordinator localhost:19092 (id: 2147483646 rack: null isFenced: false) due to the consumer unsubscribed from all topics
+2026-10-08T03:04:06.381+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-10-08T03:04:06.381+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-10-08T03:04:06.381+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Request joining group due to: consumer pro-actively leaving the group
+2026-10-08T03:04:06.381+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Request joining group due to: consumer pro-actively leaving the group
+2026-10-08T03:04:06.381+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Unsubscribed all topics or patterns and assigned partitions
+2026-10-08T03:04:06.381+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Unsubscribed all topics or patterns and assigned partitions
+2026-10-08T03:04:06.382+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-10-08T03:04:06.382+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-10-08T03:04:06.384+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-adjustment-2, groupId=settlement-adjustment] Request joining group due to: consumer pro-actively leaving the group
+2026-10-08T03:04:06.384+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-settlement-ledger-1, groupId=settlement-ledger] Request joining group due to: consumer pro-actively leaving the group
+2026-10-08T03:04:06.850+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-10-08T03:04:06.850+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-10-08T03:04:06.850+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-10-08T03:04:06.851+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-10-08T03:04:06.853+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-10-08T03:04:06.854+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-10-08T03:04:06.854+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-10-08T03:04:06.854+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-10-08T03:04:06.860+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for consumer-settlement-adjustment-2 unregistered
+2026-10-08T03:04:06.860+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for consumer-settlement-ledger-1 unregistered
+2026-10-08T03:04:06.860+09:00  INFO 83627 --- [settlement-api] [ntainer#1-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : settlement-adjustment: Consumer stopped
+2026-10-08T03:04:06.860+09:00  INFO 83627 --- [settlement-api] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : settlement-ledger: Consumer stopped
+2026-10-08T03:04:06.862+09:00  INFO 83627 --- [settlement-api] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-10-08T03:04:06.866+09:00  INFO 83627 --- [settlement-api] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-10-08T03:04:06.868+09:00  INFO 83627 --- [settlement-api] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-10-08T03:04:06.869+09:00  INFO 83627 --- [settlement-api] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-10-08T03:04:06.871+09:00  INFO 83627 --- [settlement-api] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

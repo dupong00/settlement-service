@@ -1,0 +1,23 @@
+{"events":26317,"late":0}
+settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog 420
+settlement-streams-event-id-dedupe-changelog 26317
+settlement-streams-settlement-final-store-changelog 440
+원본 2026-10-07 7832건 322,026,300원
+diffSum 0원, 불일치 가맹점 0곳 (과다 0곳, 과소 0곳)
+윈도우 닫힘(stream time = 자정 + grace) 뒤 마감 발행까지: 최소 4.0s / 중앙 4.1s / 최대 4.1s, 발행 20건
+{"events":26344,"late":0}
+settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog 10184
+settlement-streams-event-id-dedupe-changelog 26344
+settlement-streams-settlement-final-store-changelog 10204
+원본 2026-10-07 7774건 327,277,900원
+diffSum 0원, 불일치 가맹점 0곳 (과다 0곳, 과소 0곳)
+윈도우 닫힘(stream time = 자정 + grace) 뒤 마감 발행까지: 최소 0.9s / 중앙 1.0s / 최대 1.0s, 발행 20건
+timeout: RUNNING docs/evidence/exp5-emit/C-alos-onwindowclose/streams.log
+{"events":26362,"late":0}
+settlement-streams-KSTREAM-AGGREGATE-STATE-STORE-0000000011-changelog 21734
+settlement-streams-event-id-dedupe-changelog 26362
+settlement-streams-settlement-final-store-changelog 21754
+원본 2026-10-07 7826건 325,511,700원
+diffSum 0원, 불일치 가맹점 0곳 (과다 0곳, 과소 0곳)
+윈도우 닫힘(stream time = 자정 + grace) 뒤 마감 발행까지: 최소 0.2s / 중앙 0.4s / 최대 0.4s, 발행 20건
+timeout: RUNNING docs/evidence/exp5-emit/E-eos-onwindowclose/streams.log

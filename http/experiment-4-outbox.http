@@ -1,0 +1,13 @@
+# 실험 4: outbox 수동 확인
+# payment-api를 publish-mode=outbox(기본)로 띄운 뒤 결제를 만들고, outbox가 비는지와 대사 차액을 본다
+# kill -9·브로커 정지처럼 시점을 맞춰야 하는 실험은 scripts/experiment/exp4-*.sh로 돌린다
+# 날짜는 가장 최근 KST 자정 전날로 바꾼다. 윈도우 changelog가 결제 시각 기준 2일만 보존되기 때문이다
+
+### 결제 3,000건을 초당 200건씩 15초 동안 outbox로 발행
+POST http://localhost:8080/payments/generate
+Content-Type: application/json
+
+{ "count": 3000, "base": "2026-10-07T23:59:00+09:00", "spreadSec": 120, "lateRatio": 0, "ratePerSec": 200 }
+
+### 대사 (발행이 끝나고 30초쯤 뒤)
+GET http://localhost:8082/reconcile?date=2026-10-07

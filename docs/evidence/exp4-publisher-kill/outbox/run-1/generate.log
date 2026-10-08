@@ -1,0 +1,4 @@
+{"events":59484,"late":0}
+[12:37:01] kill -9 payment-api pid=51662 (발행 시작 후 126s), outbox 남은 행 34216
+[12:37:13] payment-api restarted
+{"events":200,"late":0}

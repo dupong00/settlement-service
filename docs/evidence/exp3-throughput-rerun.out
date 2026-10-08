@@ -1,0 +1,9 @@
+{"events":549921,"late":0}
+[03:55:32] payment-events 549921건 적재
+events=549921 elapsed=3.14s throughput=175,190 events/s (로그 간격 0.1s)
+{"events":549930,"late":0}
+[03:56:10] payment-events 549930건 적재
+events=549930 elapsed=5.12s throughput=107,471 events/s (로그 간격 0.1s)
+{"events":549856,"late":0}
+[03:56:48] payment-events 549856건 적재
+events=549856 elapsed=3.06s throughput=179,750 events/s (로그 간격 0.1s)
