@@ -1,0 +1,10 @@
+# 실험 출발점. scripts/experiment/lib.sh가 Streams를 이 프로필로 띄운다
+# 각 실험은 비교할 값만 인자로 덮어쓴다 (예: --settlement.grace=PT5M)
+spring:
+  kafka:
+    streams:
+      properties:
+        processing.guarantee: at_least_once
+
+settlement:
+  grace: PT0S
