@@ -1,0 +1,38 @@
+# 인스턴스를 여러 대 띄울 때는 INSTANCE_ID를 다르게 준다. 같은 state-dir은 한 인스턴스만 잠글 수 있다
+spring:
+  application:
+    name: settlement-streams
+  main:
+    web-application-type: none
+  kafka:
+    bootstrap-servers: localhost:19092,localhost:29092,localhost:39092
+    streams:
+      application-id: settlement-streams
+      state-dir: ${java.io.tmpdir}/settlement-streams/${INSTANCE_ID:0}
+      replication-factor: 3
+      properties:
+        # 재시작·좀비 인스턴스에서 같은 결제를 두 번 더하지 않도록 상태 저장, 결과 발행, offset 커밋을 한 트랜잭션에 묶는다 (실험 3)
+        # 실험 스크립트는 baseline 프로필로 at_least_once에서 시작한다
+        processing.guarantee: exactly_once_v2
+        num.standby.replicas: 0
+        # 내부 토픽(repartition, changelog)도 브로커 3대 중 2대에 써져야 성공으로 본다. 브로커 기본값에 기대지 않고 명시한다
+        topic.min.insync.replicas: 2
+        # suppress 버퍼 지표(suppression-buffer-size-*)는 DEBUG 수준에서만 기록된다
+        metrics.recording.level: DEBUG
+
+settlement:
+  # 윈도우 끝 이후 늦은 이벤트를 받아줄 시간. 넘긴 이벤트는 late-events로 보내 보정하므로 합계는 틀리지 않고 보정 건수와 마감 시각만 바뀐다
+  # 마감 기준이 없어 5분으로 둔 값이다. 실제로는 정산 마감 기준과 도착 지연 p99로 정한다 (실험 2: 0·1·5·10분 측정, at_least_once 기준)
+  grace: PT5M
+  # suppress 버퍼 상한. 넘치면 미확정 합계를 내보내지 않고 Streams를 멈춘다(shutDownWhenFull)
+  suppress-max-bytes: 10MB
+  dedupe:
+    # payment-events의 eventId 중복 제거. outbox 릴레이는 최소 한 번 발행이라 켜 둔다. false는 비교 실험용
+    enabled: true
+    # 본 eventId를 기억하는 기간(stream time 기준). 같은 이벤트가 다시 발행될 수 있는 시간보다 길어야 한다
+    retention: P1D
+  # 확정 합계를 내보내는 방식. SUPPRESS = suppress(untilWindowCloses), ON_WINDOW_CLOSE = EmitStrategy.onWindowClose()
+  # ON_WINDOW_CLOSE는 Kafka Streams가 TimeWindows에만 허용해 window-boundary: KST와 함께 쓸 수 없다
+  emit-mode: SUPPRESS
+  # 일 윈도우 경계. UTC = Kafka 기본 TimeWindows(KST 09:00 경계), KST = KST 자정 경계
+  window-boundary: KST
