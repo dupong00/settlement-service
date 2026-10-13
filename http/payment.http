@@ -1,0 +1,34 @@
+### 결제 이벤트 생성 (base만 필수, 나머지는 기본값)
+POST http://localhost:8080/payments/generate
+Content-Type: application/json
+
+{
+  "count": 2500,
+  "base": "2026-10-01T23:50:00+09:00",
+  "spreadSec": 540,
+  "cancelRatio": 0,
+  "lateRatio": 0
+}
+
+### 특정 가맹점(m-0)에만 결제 생성
+POST http://localhost:8080/payments/generate
+Content-Type: application/json
+
+{
+  "count": 50,
+  "merchants": 1,
+  "base": "2026-10-02T00:05:00+09:00",
+  "spreadSec": 60,
+  "cancelRatio": 0,
+  "lateRatio": 0
+}
+
+### 검증 실패 예시 (400, maxDelaySec < minDelaySec)
+POST http://localhost:8080/payments/generate
+Content-Type: application/json
+
+{
+  "base": "2026-10-01T23:50:00+09:00",
+  "minDelaySec": 600,
+  "maxDelaySec": 60
+}

@@ -1,0 +1,39 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: payment-api
+  mvc:
+    problemdetails:
+      enabled: true
+  datasource:
+    url: jdbc:mysql://localhost:23306/payment?rewriteBatchedStatements=true
+    username: settlement
+    password: settlement
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+          batch_size: 500
+        order_inserts: true
+  kafka:
+    bootstrap-servers: localhost:19092,localhost:29092,localhost:39092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+
+payment:
+  # outbox = 원장과 outbox를 한 트랜잭션에 쓰고 릴레이가 발행, direct = 원장 저장 뒤 메모리에서 바로 발행(비교 실험용)
+  publish-mode: outbox
+  outbox:
+    poll-interval: 100ms
+    batch-size: 500
+    # 실험용 장애 주입. 발행 응답을 받은 뒤 outbox 행을 지우기 전에 멈춘다
+    pause-before-delete: 0ms
