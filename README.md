@@ -81,17 +81,25 @@ curl "localhost:8082/reconcile?date=2026-10-01"
 
 요청 예시는 `http/*.http` (IntelliJ HTTP Client에서 바로 실행)
 
-## TODO
+## 실험으로 확인한 것과 다루지 않은 것
 
-- [x] 윈도우 경계를 KST 자정에 정렬 (기본 1일 윈도우는 KST 09:00 경계) → `KstDailyWindows`
-- [ ] 이벤트가 끊긴 partition의 마감 지연 해결 (tick 이벤트)
-- [x] grace 영향 측정: 0·1·5·10분의 보정 건수와 마감 지연 비교 (실험 2). 기본값 5분은 마감 기준이 없어 둔 값
-- [ ] 실제 도착 지연 분포(p99)와 마감 기준으로 grace 다시 정하기
-- [x] grace 이후 도착 이벤트를 `late-events`로 분리 → `LateEventClassifier`
-- [x] suppress 버퍼 상한 (`maxBytes(...).shutDownWhenFull()`)
-- [ ] 자정 직전 인스턴스 장애 시 복구 시간 (`num.standby.replicas`)
-- [x] 재시작 시 중복 집계 방지 (`exactly_once_v2`) (실험 3)
-- [ ] DB 직접 집계와 비교: settlement-api가 payment-events를 바로 consume해 UPDATE로 합산하는 방식과 DB 쓰기 횟수, 처리 시간, 큰 가맹점 쏠림 시 지연 비교
+이 실습은 모여타에서 기사 정산을 맡기 전에 정산 흐름과 Kafka를 익히려고 했다. 모여타 정산이 외부 지급대행 API 연동으로 바뀌면서 아래 범위에서 마무리했다. 실험 근거는 `docs/evidence/RESULTS.md`.
+
+### 확인한 것
+
+- 기본 1일 윈도우는 UTC 기준이라 KST 09:00에 경계가 생긴다. `KstDailyWindows`로 KST 자정에 맞췄다 (실험 1)
+- grace 0·1·5·10분의 보정 건수와 마감 지연을 비교해 5분을 정했다 (실험 2)
+- grace 이후 도착한 결제는 `LateEventClassifier`로 `late-events`에 분리해 보정으로 넘겼다
+- suppress 버퍼에 상한을 두고 넘치면 멈추게 했다 (`maxBytes(...).shutDownWhenFull()`)
+- 재시작 때 중복 집계가 생기는 것을 확인하고 `exactly_once_v2`로 막았다 (실험 3)
+- Outbox 재발행 중복은 Streams 밖에서 들어오므로 집계 전에 eventId로 걸렀다 (실험 4)
+
+### 다루지 않은 것
+
+- **이벤트가 끊긴 partition의 마감:** 윈도우 마감은 stream time이 흘러야 일어난다. 결제가 끊긴 partition은 마감이 늦어진다. 운영이라면 tick 이벤트 같은 장치가 필요하다. 실습 데이터는 계속 흐르게 만들어 재현하지 않았다.
+- **실제 지연 분포로 grace 다시 정하기:** 실제 PG의 도착 지연 데이터가 없어 5분은 실험 비교로 정한 값이다. 운영이라면 도착 지연 p99와 마감 시각으로 다시 정한다.
+- **자정 직전 인스턴스 장애의 복구 시간:** `num.standby.replicas`로 state store 복구를 줄일 수 있는지는 측정하지 않았다.
+- **DB 직접 집계와 비교:** settlement-api가 payment-events를 바로 읽어 UPDATE로 합산하는 방식과 DB 쓰기 횟수와 처리 시간을 비교하지 않았다.
 
 ## 작업 기간과 기록
 
